@@ -1,0 +1,501 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  SUPER_ADMIN
+  ORG_ADMIN
+  COMMITTEE_MEMBER
+  INSPECTOR
+  REPAIR_WORKER
+}
+
+enum OrganizationType {
+  GRAM_PANCHAYAT
+  MUNICIPALITY
+  NGO
+  WATER_COMMITTEE
+  SCHOOL
+  GOVERNMENT_AGENCY
+  OTHER
+}
+
+enum WaterSourceType {
+  HAND_PUMP
+  WELL
+  COMMUNITY_TAP
+  WATER_TANK
+  BOREHOLE
+  PIPELINE
+  WATER_TREATMENT_POINT
+  OTHER
+}
+
+enum WaterSourceStatus {
+  OPERATIONAL
+  LIMITED_SERVICE
+  NEEDS_INSPECTION
+  UNDER_REPAIR
+  OUT_OF_SERVICE
+}
+
+enum IssueCategory {
+  NO_WATER
+  LOW_FLOW
+  LEAK
+  BROKEN_PUMP
+  UNSAFE_APPEARANCE
+  PHYSICAL_DAMAGE
+  OTHER
+}
+
+enum IssuePriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IssueStatus {
+  REPORTED
+  CONFIRMED
+  ASSIGNED
+  REPAIR_IN_PROGRESS
+  RESOLVED
+  UNABLE_TO_RESOLVE
+  REJECTED
+}
+
+enum RepairStatus {
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  UNABLE_TO_COMPLETE
+}
+
+enum RepairPhotoPhase {
+  BEFORE
+  AFTER
+}
+
+enum InspectionStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum InspectionResult {
+  SATISFACTORY
+  MINOR_ISSUES
+  MAJOR_ISSUES
+  UNSAFE_NON_FUNCTIONAL
+}
+
+enum NotificationType {
+  NEW_ISSUE
+  CRITICAL_ISSUE
+  REPAIR_ASSIGNED
+  REPAIR_STATUS
+  UPCOMING_INSPECTION
+  OVERDUE_INSPECTION
+  REPAIR_COMPLETED
+}
+
+model Organization {
+  id           String           @id @default(uuid())
+  name         String
+  code         String           @unique
+  type         OrganizationType @default(GRAM_PANCHAYAT)
+  district     String?
+  state        String?
+  contactEmail String?
+  contactPhone String?
+  isActive     Boolean          @default(true)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  users             User[]
+  communities       Community[]
+  waterSources      WaterSource[]
+  issues            Issue[]
+  repairAssignments RepairAssignment[]
+  inspections       Inspection[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        RoleName @unique
+  displayName String
+  description String?
+  permissions Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users User[]
+}
+
+model User {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  passwordHash      String
+  fullName          String
+  phone             String?
+  preferredLanguage String   @default("en")
+  roleId            String
+  role              RoleName
+  organizationId    String?
+  isActive          Boolean  @default(true)
+  lastLoginAt       DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  roleRef            Role                 @relation(fields: [roleId], references: [id])
+  organization       Organization?        @relation(fields: [organizationId], references: [id])
+  sessions           UserSession[]
+  passwordResets     PasswordResetToken[]
+  createdSources     WaterSource[]        @relation("SourceCreator")
+  uploadedPhotos     SourcePhoto[]
+  reportedIssues     Issue[]              @relation("IssueReporter")
+  assignedIssues     Issue[]              @relation("IssueAssignee")
+  issueHistoryLogs   IssueHistory[]
+  repairsAssignedTo  RepairAssignment[]   @relation("RepairWorker")
+  repairsAssignedBy  RepairAssignment[]   @relation("RepairAssigner")
+  repairRecords      RepairRecord[]
+  inspections        Inspection[]         @relation("InspectionInspector")
+  createdInspections Inspection[]         @relation("InspectionCreator")
+  notifications      Notification[]
+  auditLogs          AuditLog[]
+
+  @@index([organizationId])
+  @@index([role])
+}
+
+model UserSession {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenId   String    @unique
+  userAgent String?
+  ipAddress String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Community {
+  id             String   @id @default(uuid())
+  name           String
+  nameHi         String?
+  nameMr         String?
+  block          String?
+  district       String?
+  state          String?
+  population     Int?
+  latitude       Float?
+  longitude      Float?
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  waterSources WaterSource[]
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
+}
+
+model WaterSource {
+  id                 String            @id @default(uuid())
+  sourceCode         String            @unique
+  name               String
+  type               WaterSourceType
+  description        String
+  address            String
+  latitude           Float
+  longitude          Float
+  installationDate   DateTime?
+  status             WaterSourceStatus @default(OPERATIONAL)
+  communityId        String?
+  communityName      String
+  organizationId     String
+  notes              String?
+  qrToken            String            @unique
+  qrUrl              String
+  lastInspectionDate DateTime?
+  nextInspectionDate DateTime?
+  isArchived         Boolean           @default(false)
+  archivedAt         DateTime?
+  createdById        String
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  community         Community?         @relation(fields: [communityId], references: [id])
+  organization      Organization       @relation(fields: [organizationId], references: [id])
+  createdBy         User               @relation("SourceCreator", fields: [createdById], references: [id])
+  photos            SourcePhoto[]
+  issues            Issue[]
+  repairAssignments RepairAssignment[]
+  inspections       Inspection[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([type])
+  @@index([communityId])
+  @@index([isArchived])
+}
+
+model SourcePhoto {
+  id            String   @id @default(uuid())
+  waterSourceId String
+  filePath      String
+  originalName  String
+  mimeType      String
+  sizeBytes     Int
+  caption       String?
+  uploadedById  String?
+  createdAt     DateTime @default(now())
+
+  waterSource WaterSource @relation(fields: [waterSourceId], references: [id], onDelete: Cascade)
+  uploadedBy  User?       @relation(fields: [uploadedById], references: [id])
+
+  @@index([waterSourceId])
+}
+
+model Issue {
+  id               String        @id @default(uuid())
+  issueCode        String        @unique
+  waterSourceId    String
+  organizationId   String
+  category         IssueCategory
+  priority         IssuePriority @default(MEDIUM)
+  status           IssueStatus   @default(REPORTED)
+  description      String?
+  reporterName     String?
+  reporterContact  String?
+  isPublicReport   Boolean       @default(true)
+  reportedById     String?
+  assignedToId     String?
+  internalNotes    String?
+  resolutionNotes  String?
+  clientMutationId String?       @unique
+  reportedAt       DateTime      @default(now())
+  resolvedAt       DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  waterSource       WaterSource        @relation(fields: [waterSourceId], references: [id])
+  organization      Organization       @relation(fields: [organizationId], references: [id])
+  reportedBy        User?              @relation("IssueReporter", fields: [reportedById], references: [id])
+  assignedTo        User?              @relation("IssueAssignee", fields: [assignedToId], references: [id])
+  photos            IssuePhoto[]
+  history           IssueHistory[]
+  repairAssignments RepairAssignment[]
+
+  @@index([organizationId])
+  @@index([waterSourceId])
+  @@index([status])
+  @@index([priority])
+  @@index([reportedAt])
+}
+
+model IssuePhoto {
+  id           String   @id @default(uuid())
+  issueId      String
+  filePath     String
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  createdAt    DateTime @default(now())
+
+  issue Issue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@index([issueId])
+}
+
+model IssueHistory {
+  id            String       @id @default(uuid())
+  issueId       String
+  fromStatus    IssueStatus?
+  toStatus      IssueStatus
+  changedById   String?
+  changedByName String
+  note          String?
+  createdAt     DateTime     @default(now())
+
+  issue     Issue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  changedBy User? @relation(fields: [changedById], references: [id])
+
+  @@index([issueId])
+}
+
+model RepairAssignment {
+  id               String       @id @default(uuid())
+  repairCode       String       @unique
+  issueId          String
+  waterSourceId    String
+  organizationId   String
+  assignedWorkerId String
+  assignedById     String
+  status           RepairStatus @default(ASSIGNED)
+  assignedAt       DateTime     @default(now())
+  startedAt        DateTime?
+  completedAt      DateTime?
+  notes            String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  issue          Issue          @relation(fields: [issueId], references: [id])
+  waterSource    WaterSource    @relation(fields: [waterSourceId], references: [id])
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  assignedWorker User           @relation("RepairWorker", fields: [assignedWorkerId], references: [id])
+  assignedBy     User           @relation("RepairAssigner", fields: [assignedById], references: [id])
+  records        RepairRecord[]
+
+  @@index([organizationId])
+  @@index([assignedWorkerId])
+  @@index([status])
+  @@index([issueId])
+}
+
+model RepairRecord {
+  id                 String   @id @default(uuid())
+  repairAssignmentId String
+  workerId           String
+  workDescription    String
+  materialsUsed      String?
+  resolutionNotes    String?
+  durationMinutes    Int?
+  clientMutationId   String?  @unique
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  repairAssignment RepairAssignment @relation(fields: [repairAssignmentId], references: [id], onDelete: Cascade)
+  worker           User             @relation(fields: [workerId], references: [id])
+  photos           RepairPhoto[]
+
+  @@index([repairAssignmentId])
+}
+
+model RepairPhoto {
+  id             String           @id @default(uuid())
+  repairRecordId String
+  phase          RepairPhotoPhase
+  filePath       String
+  originalName   String
+  mimeType       String
+  sizeBytes      Int
+  createdAt      DateTime         @default(now())
+
+  repairRecord RepairRecord @relation(fields: [repairRecordId], references: [id], onDelete: Cascade)
+
+  @@index([repairRecordId])
+}
+
+model Inspection {
+  id                 String             @id @default(uuid())
+  inspectionCode     String             @unique
+  waterSourceId      String
+  organizationId     String
+  inspectorId        String?
+  scheduledDate      DateTime
+  completedDate      DateTime?
+  status             InspectionStatus   @default(SCHEDULED)
+  result             InspectionResult?
+  sourceCondition    WaterSourceStatus?
+  checklist          Json?
+  observations       String?
+  nextInspectionDate DateTime?
+  clientMutationId   String?            @unique
+  createdById        String
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  waterSource  WaterSource       @relation(fields: [waterSourceId], references: [id])
+  organization Organization      @relation(fields: [organizationId], references: [id])
+  inspector    User?             @relation("InspectionInspector", fields: [inspectorId], references: [id])
+  createdBy    User              @relation("InspectionCreator", fields: [createdById], references: [id])
+  photos       InspectionPhoto[]
+
+  @@index([organizationId])
+  @@index([waterSourceId])
+  @@index([inspectorId])
+  @@index([status])
+  @@index([scheduledDate])
+}
+
+model InspectionPhoto {
+  id           String   @id @default(uuid())
+  inspectionId String
+  filePath     String
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  createdAt    DateTime @default(now())
+
+  inspection Inspection @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+
+  @@index([inspectionId])
+}
+
+model Notification {
+  id             String           @id @default(uuid())
+  userId         String
+  organizationId String?
+  type           NotificationType
+  title          String
+  message        String
+  titleKey       String?
+  messageKey     String?
+  metadata       Json?
+  entityType     String?
+  entityId       String?
+  isRead         Boolean          @default(false)
+  readAt         DateTime?
+  createdAt      DateTime         @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization? @relation(fields: [organizationId], references: [id])
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id             String   @id @default(uuid())
+  userId         String?
+  organizationId String?
+  action         String
+  entityType     String
+  entityId       String
+  details        Json?
+  ipAddress      String?
+  createdAt      DateTime @default(now())
+
+  user         User?         @relation(fields: [userId], references: [id])
+  organization Organization? @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
