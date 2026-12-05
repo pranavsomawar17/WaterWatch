@@ -42,7 +42,7 @@ export const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) =
 
   return (
     <div
-      className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 shadow-sm"
+      className="inline-flex items-center rounded-full border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#161618] p-0.5 shadow-sm"
       role="group"
       aria-label="Language selector"
     >
@@ -52,10 +52,10 @@ export const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) =
           type="button"
           onClick={() => setAppLanguage(l.code)}
           className={cn(
-            'px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors min-h-[32px]',
+            'px-2.5 py-1 text-xs font-semibold rounded-full transition-colors min-h-[30px]',
             current === l.code
-              ? 'bg-water-700 text-white shadow-sm'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-[var(--role-accent,#0d5c75)] text-white shadow-sm'
+              : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
           )}
           title={l.full}
         >
@@ -72,7 +72,7 @@ export const Card: React.FC<{
 }> = ({ children, className }) => (
   <div
     className={cn(
-      'rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm',
+      'rounded-3xl border border-slate-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#151517] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)]',
       className
     )}
   >
@@ -96,23 +96,23 @@ export const Button: React.FC<ButtonProps> = ({
     primary:
       'bg-[var(--role-accent,#0d5c75)] hover:bg-[var(--role-accent-hover,#0f4c61)] text-white shadow-sm disabled:opacity-50',
     secondary:
-      'bg-teal-600 hover:bg-teal-700 text-white shadow-sm disabled:opacity-50',
+      'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm disabled:opacity-50',
     outline:
-      'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50',
+      'border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#1a1a1d] text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-800 disabled:opacity-50',
     danger:
       'bg-rose-600 hover:bg-rose-700 text-white shadow-sm disabled:opacity-50',
     ghost:
-      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50',
+      'text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 disabled:opacity-50',
   };
   const sizes = {
-    sm: 'px-3 py-1.5 text-xs min-h-[34px]',
-    md: 'px-4 py-2 text-sm min-h-[42px]',
+    sm: 'px-3.5 py-1.5 text-xs min-h-[34px]',
+    md: 'px-4 py-2 text-sm min-h-[40px]',
     lg: 'px-5 py-3 text-base min-h-[48px]',
   };
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-water-500 focus:ring-offset-1 cursor-pointer',
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--role-accent,#0d5c75)] focus:ring-offset-1 cursor-pointer',
         variants[variant],
         sizes[size],
         className

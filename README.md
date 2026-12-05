@@ -1,176 +1,167 @@
-WaterWatch
-Rural Community Water Management System
+# WaterWatch — Rural Community Water Management System
 
-Track. Monitor. Report. Restore.
+**Track. Monitor. Report. Restore.**
 
-WaterWatch is a full-stack, map-based water infrastructure management platform designed to help rural communities, villages, small municipalities, schools, NGOs, and water management organizations monitor and maintain public water infrastructure.
+[![CI](https://github.com/OWNER/waterwatch/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Languages: EN | HI | MR](https://img.shields.io/badge/Languages-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%7C%20%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80-teal.svg)](#multilingual--rural-first-design)
 
-It provides a centralized platform for registering water sources, monitoring their operational status, reporting problems, managing repairs, scheduling inspections, and analyzing infrastructure performance.
+WaterWatch is a full-stack, offline-capable Progressive Web App (PWA) and map-based water infrastructure management platform built for rural communities, Gram Panchayats, small municipalities, schools, NGOs, and village water committees.
 
-1. Problem Statement
+It replaces paper logs, spreadsheets, and fragmented phone calls with a centralized PostgreSQL-backed system for registering water sources, generating printable QR codes, allowing account-free public problem reporting, streaming real-time issue pop-up alerts, managing field repairs and inspections, and analyzing infrastructure health.
 
-Many rural communities manage water infrastructure through disconnected systems such as:
+---
 
-Paper-based maintenance records.
-Spreadsheets.
-Phone calls and messaging groups.
-Verbal reports.
-Manual inspection logs.
+## Table of Contents
 
-These methods make it difficult to identify broken infrastructure, track maintenance responsibilities, monitor recurring failures, and understand how long a water source remains unavailable.
+- [Key Capabilities](#key-capabilities)
+- [Multilingual & Rural-First Design](#multilingual--rural-first-design)
+- [Role-Based Access & UI Themes](#role-based-access--ui-themes)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Quick Start (Local Setup)](#quick-start-local-setup)
+- [Using Docker / External PostgreSQL](#using-docker--external-postgresql)
+- [How to Use WaterWatch](#how-to-use-waterwatch)
+- [Seeded Accounts & Public Routes](#seeded-accounts--public-routes)
+- [Testing & Backups](#testing--backups)
+- [Free Cloud Deployment](#free-cloud-deployment)
+- [License](#license)
 
-WaterWatch addresses these challenges through a centralized digital management system.
+---
 
-2. Project Objectives
-Digitize community water infrastructure records.
-Provide a centralized registry of water sources.
-Display infrastructure on an interactive map.
-Enable residents to report problems without creating accounts.
-Provide QR-based identification for every water source.
-Streamline issue assignment and repair management.
-Maintain inspection and maintenance histories.
-Provide analytical insights into infrastructure performance.
-Support offline field operations through a Progressive Web App (PWA).
-3. Core Modules
-Module	Description
-Water Registry	Register and manage water infrastructure
-Interactive Map	Visualize registered infrastructure geographically
-QR Identification	Give each water source a unique QR code
-Public Reporting	Allow residents to submit reports without accounts
-Issue Management	Review, prioritize, and assign reported problems
-Repair Management	Track maintenance and repair activities
-Inspection Management	Schedule and record inspections
-Analytics Dashboard	Analyze infrastructure health and performance
-Notifications	Notify relevant users about issues and assignments
-Offline PWA	Support field operations with limited connectivity
-4. Supported Infrastructure
-Hand pumps
-Wells
-Community taps
-Water tanks
-Boreholes
-Pipelines
-Water treatment points
-Other community water infrastructure
-5. User Categories
-System Administrators
-Organization Administrators
-Water Committee Members
-Field Inspectors
-Repair Workers
-Public Residents
+## Key Capabilities
 
-Public residents can report issues without registering an account.
+| Module | Description |
+| :--- | :--- |
+| **Water Source Registry** | Full CRUD for hand pumps, wells, community taps, water tanks, boreholes, pipelines, and treatment points with unique `WW-xxxxx` IDs, GPS coordinates, photos, and archive/restore. |
+| **Interactive Map** | Leaflet + OpenStreetMap view backed directly by PostgreSQL records with status-colored markers, marker clustering, GPS locate, and filters for type, status, village, inspection due, and open issues. |
+| **QR Identification** | Auto-generated QR codes linking to `/source/<CODE>`, PNG/SVG downloads, trilingual printable village labels, in-app camera QR scanner, plus graceful handling for invalid or archived QR codes. |
+| **Public Problem Reporting** | No-login resident portal with large icon-driven categories, optional photo upload, optional contact info, rate limiting + honeypot spam protection, and Issue ID tracking. |
+| **Live Issue Pop-Up Alerts** | Real-time Server-Sent Events (SSE) stream (`GET /api/notifications/stream`) that displays an immediate pop-up alert on staff dashboards when a new issue is reported. |
+| **Issue & Repair Management** | Triage, priority assignment, persistent `IssueHistory` timeline, repair worker dispatch, before/after repair photo records, material logs, and duration tracking. |
+| **Inspection Management** | Scheduled & ad-hoc inspections, 5-point safety checklist, calendar view, next inspection scheduling, and automated overdue inspection alerts. |
+| **Analytics & Exports** | Real-time dashboard KPIs, Recharts visualizations, recurring failure detection, inspection compliance rate, UTF-8 BOM CSV exports, and PDF report export. |
+| **Offline-First PWA** | Workbox Service Worker + IndexedDB cache & sync queue with duplicate-prevention (`clientMutationId`) and conflict resolution (`409 Conflict` overwrite or discard). |
 
-6. Technology Stack
+---
 
-The exact stack can be finalized during implementation.
+## Multilingual & Rural-First Design
 
-Layer	Suggested Technology
-Frontend	React + TypeScript
-Styling	Tailwind CSS
-UI Components	shadcn/ui
-Backend	Node.js + Express
-Database	PostgreSQL
-Geospatial Data	PostGIS
-ORM	Prisma
-Authentication	JWT / Secure Sessions
-Maps	Leaflet + OpenStreetMap
-QR Generation	QR Code Library
-PWA	Service Workers
-File Storage	S3-compatible storage
-Charts	Recharts
-API	REST API
-7. Key Capabilities
-Water Source Registry
+WaterWatch includes full instant switching across **3 languages** (`EN | हिं | मर`) on all public and staff screens:
 
-Create, edit, view, archive, and monitor registered water sources.
+- **English (`en`)**
+- **हिन्दी / Hindi (`hi`)**
+- **मराठी / Marathi (`mr`)**
 
-Interactive Mapping
+All UI labels, infrastructure types, problem categories, checklists, notifications, live issue pop-up alerts, and printable QR labels are translated, with large touch targets and visual icons tailored for mobile devices in rural areas.
 
-Display actual database records on a geographical map with filters for infrastructure type, status, area, and open issues.
+---
 
-QR Identification
+## Role-Based Access & UI Themes
 
-Generate a unique QR code for every registered source. Scanning the code opens its corresponding public water-source page.
+Every authenticated staff role has tailored permissions, organization-level data isolation, and a distinct UI color theme (while keeping the Public Resident portal in the default ocean-blue theme):
 
-Public Problem Reporting
+| Role | Access Scope | UI Theme |
+| :--- | :--- | :--- |
+| **Public Resident** | Account-free QR scanning, issue reporting (`/report`, `/source/:code`), issue tracking | Default Ocean Blue |
+| **Super Administrator** (`SUPER_ADMIN`) | Cross-organization management, org creation, users, backups, audit logs | Royal Indigo |
+| **Organization Administrator** (`ORG_ADMIN`) | Full management of own organization's sources, users, issues, repairs, analytics | Deep Sky Blue |
+| **Water Committee Member** (`COMMITTEE_MEMBER`) | Source registry, issue confirmation/triage, repair dispatch, inspection scheduling | Rural Emerald Green |
+| **Field Inspector** (`INSPECTOR`) | Inspections, checklists, source condition updates, issue logging | Technical Cyan Teal |
+| **Repair Worker** (`REPAIR_WORKER`) | Mobile-friendly assigned repair queue, GPS navigation, before/after photo completion | High-Visibility Amber |
 
-Allow residents to submit infrastructure problems, descriptions, and optional photographs without creating accounts.
+---
 
-Issue and Repair Management
+## Technology Stack
 
-Provide staff with tools to review reports, assign repair teams, update issue statuses, and document resolutions.
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router, `i18next` / `react-i18next`, Leaflet + `leaflet.markercluster`, Recharts, `qrcode`, `html5-qrcode`, `jspdf`, `html2canvas`, `idb`, `vite-plugin-pwa`
+- **Backend:** Node.js 22+, Express, TypeScript, Zod validation, JWT + DB-backed `UserSession` revocation, Multer (magic-byte image validation + HMAC-signed file URLs), Helmet, `express-rate-limit`
+- **Database:** PostgreSQL + Prisma ORM (runs zero-setup via `embedded-postgres` in `.pgdata/` or connects to Docker PostGIS / Neon / Supabase)
 
-Inspection Management
+---
 
-Schedule inspections, record findings, and track upcoming and overdue inspections.
+## Project Structure
 
-Analytics
+```text
+waterwatch/
+├── .github/workflows/ci.yml   # GitHub Actions build & test CI
+├── client/                    # React + Vite + Tailwind PWA frontend
+│   ├── public/icons/          # PWA icons (192x192, 512x512)
+│   └── src/
+│       ├── components/        # AppShell (role themes), QR modals, SyncDrawer, NewIssuePopup
+│       ├── contexts/          # AuthContext, OfflineContext
+│       ├── i18n/              # English, Hindi, Marathi translations + parity tests
+│       ├── lib/               # API client, IndexedDB cache, sync manager
+│       └── pages/             # PublicReport, Dashboard, Sources, Map, Issues, Repairs, Inspections, Analytics, etc.
+├── server/                    # Express + Prisma + PostgreSQL backend
+│   ├── prisma/                # schema.prisma & rural village seed.ts
+│   ├── src/
+│   │   ├── config/            # Environment & path resolution
+│   │   ├── db/                # Prisma client & embedded PostgreSQL manager
+│   │   ├── middleware/        # Auth, RBAC, error handling
+│   │   ├── routes/            # REST endpoints & SSE notification stream
+│   │   └── utils/             # Event bus, uploads, signed URLs, audit, notifications
+│   └── tests/                 # Vitest + Supertest PostgreSQL integration tests
+├── scripts/backup-db.sh       # pg_dump database backup helper
+├── docker-compose.yml         # Optional PostgreSQL + PostGIS container
+├── .env.example               # Sample environment configuration
+└── package.json               # Monorepo scripts (dev, build, start, test, db:seed)
+```
 
-Provide dashboards showing operational infrastructure, unresolved issues, repair performance, recurring failures, and inspection compliance.
+---
 
-Offline Support
-
-Allow field workers to access previously synchronized information and capture updates when connectivity is unavailable.
-
-8. Important Design Principles
-Real database persistence.
-No randomly generated infrastructure markers.
-Role-based access control.
-Mobile-first responsive design.
-Privacy-conscious public reporting.
-Reliable issue history and audit logs.
-Offline-first field workflows.
-Accessible and easy-to-understand interfaces.
-## 9. How to Run This Project
-
-WaterWatch is a full-stack TypeScript monorepo (`server/` + `client/`) powered by PostgreSQL + Prisma, Express REST API, React + Vite PWA, Leaflet + OpenStreetMap, Recharts, IndexedDB offline sync, and full multilingual support (**English**, **हिन्दी (Hindi)**, **मराठी (Marathi)**).
+## Quick Start (Local Setup)
 
 ### Prerequisites
 - **Node.js 20+** and **npm**
-- *(Optional)* Docker / Docker Compose if using an external PostGIS container instead of the built-in local PostgreSQL.
 
-### Option A: Quick Start (Zero-Setup Local PostgreSQL)
+By default, `.env.example` sets `USE_EMBEDDED_POSTGRES=true` on port `55432` and persists data in `.pgdata/`, so you do **not** need to install PostgreSQL or Docker separately to run locally.
 
-By default, `.env` has `USE_EMBEDDED_POSTGRES=true`, which automatically runs a real local PostgreSQL instance and persists data in `.pgdata/`.
-
-1. **Configure environment variables** (already created in `.env`):
+1. **Clone the repository and create `.env`:**
    ```bash
+   git clone https://github.com/OWNER/waterwatch.git
+   cd waterwatch
    cp .env.example .env
    ```
 
-2. **Install dependencies** (root, server, and client):
+2. **Install dependencies:**
    ```bash
-   npm install && npm --prefix server install && npm --prefix client install
+   npm install
+   npm --prefix server install
+   npm --prefix client install
    ```
 
-3. **Initialize database schema and seed sample rural water data**:
+3. **Generate Prisma client, sync schema, and seed sample data:**
    ```bash
+   npm --prefix server run db:generate
    npm --prefix server run db:sync
    npm run db:seed
    ```
 
-4. **Start the application**:
+4. **Start the app:**
    - **Development mode** (hot-reload API on `:4000` + Vite PWA on `:5173`):
      ```bash
      npm run dev
      ```
-     Open **http://localhost:5173** in your browser.
-   - **Production mode** (builds React PWA and serves everything from `:4000`):
+     Open **http://localhost:5173**
+   - **Production mode** (builds React PWA and serves API + frontend from `:4000`):
      ```bash
      npm run build && npm start
      ```
-     Open **http://localhost:4000** in your browser.
+     Open **http://localhost:4000**
 
-### Option B: Using Docker PostgreSQL / PostGIS
+---
 
-1. In `.env`, set `USE_EMBEDDED_POSTGRES=false` and update `DATABASE_URL` to match `docker-compose.yml`:
+## Using Docker / External PostgreSQL
+
+If you prefer Docker PostGIS or an existing PostgreSQL server:
+
+1. Update `.env`:
    ```env
    DATABASE_URL="postgresql://waterwatch:waterwatch_dev_password@localhost:5432/waterwatch?schema=public"
    USE_EMBEDDED_POSTGRES=false
    ```
-2. Start PostgreSQL + PostGIS and push the schema:
+2. Start the database and run migrations + seed:
    ```bash
    docker compose up -d
    npm --prefix server run db:push
@@ -178,39 +169,70 @@ By default, `.env` has `USE_EMBEDDED_POSTGRES=true`, which automatically runs a 
    npm run dev
    ```
 
-### Running Tests & Database Backups
-- **Run all backend PostgreSQL & frontend i18n tests**:
+---
+
+## How to Use WaterWatch
+
+1. **For Village Residents (Public Reporting):**
+   - Scan a water source's QR code (or visit `/report` and enter `WW-00001`).
+   - Select your language (`EN` / `हिं` / `मर`), tap the problem category, optionally attach a photo, and submit.
+   - Receive a tracking ID (e.g., `ISS-2026-0007`). If offline, the report queues safely in IndexedDB and syncs automatically when connectivity returns.
+2. **For Water Committee & Admins:**
+   - Sign in at `/login` to view the real-time Dashboard, Infrastructure Map, and Analytics.
+   - Whenever a new issue arrives, a live **New Issue Pop-Up** appears with a one-click **View Issue** button.
+   - Confirm reports, assign priority, dispatch Repair Workers, download/print trilingual QR labels, and export CSV/PDF reports or JSON backups.
+3. **For Inspectors & Repair Workers:**
+   - Field Inspectors schedule/complete inspections using the 5-point checklist (online or offline).
+   - Repair Workers view their assigned queue, navigate via map directions, start repairs, upload before/after photos, and mark repairs resolved.
+
+---
+
+## Seeded Accounts & Public Routes
+
+- **Public Resident Portal:** `/report` or `/source/WW-00001` (archived QR test: `/source/WW-00010`)
+- **Staff Login (`/login`)** — Password for all seeded accounts: `WaterWatch@2026`
+
+| Email | Role | Organization |
+| :--- | :--- | :--- |
+| `superadmin@waterwatch.org` | Super Administrator | Platform Global / Sahyadri GP |
+| `admin@waterwatch.org` | Organization Administrator | Sahyadri Gram Panchayat Water Board |
+| `committee@waterwatch.org` | Water Committee Member | Sahyadri Gram Panchayat Water Board |
+| `inspector@waterwatch.org` | Field Inspector | Sahyadri Gram Panchayat Water Board |
+| `worker@waterwatch.org` | Repair Worker | Sahyadri Gram Panchayat Water Board |
+| `bhima.admin@waterwatch.org` | Organization Administrator | Bhima Valley Rural Water Trust |
+
+---
+
+## Testing & Backups
+
+- **Run all backend PostgreSQL integration tests and frontend i18n parity tests:**
   ```bash
   npm test
   ```
-- **Create a SQL backup** (when `pg_dump` is installed) or download JSON backup from **Settings → Database Backup** (`/api/admin/backup`):
+- **SQL database backup (requires `pg_dump`):**
   ```bash
   ./scripts/backup-db.sh
   ```
+- **In-app JSON backup:** Available to Admins under **Settings → Database Backup** (`GET /api/admin/backup`).
 
-### Seeded Staff Accounts & Public Access
-- **Public Reporting Portal (No Login Required)**: `/report` or scan/open a water source QR URL such as `/source/WW-00001` (archived example: `/source/WW-00010`).
-- **Staff Login** (`/login`) — Password for all seeded accounts: `WaterWatch@2026`
-  - `superadmin@waterwatch.org` — Super Administrator
-  - `admin@waterwatch.org` — Organization Administrator (Sahyadri Gram Panchayat Water Board)
-  - `committee@waterwatch.org` — Water Committee Member
-  - `inspector@waterwatch.org` — Field Inspector
-  - `worker@waterwatch.org` — Repair Worker
-  - `bhima.admin@waterwatch.org` — Organization Administrator (Bhima Valley Rural Water Trust)
+---
 
-### Free Cloud Deployment (Neon + Render)
-1. Create a free PostgreSQL database on **Neon** (`neon.tech`), copy the connection string, and run `DATABASE_URL="<neon-url>" npm --prefix server run db:push && DATABASE_URL="<neon-url>" npm --prefix server run db:seed`.
-2. Deploy as a free **Node Web Service** on **Render** (`render.com`):
-   - **Build Command**: `npm install && npm --prefix server install && npm --prefix client install && npm --prefix server run db:generate && npm run build`
-   - **Start Command**: `npm start`
-   - **Env Vars**: `DATABASE_URL`, `USE_EMBEDDED_POSTGRES=false`, `NODE_ENV=production`, `JWT_SECRET`, `FILE_SIGNING_SECRET`, `APP_ORIGIN=https://<your-app>.onrender.com`.
+## Free Cloud Deployment
 
-10. Project Status
+> **Note:** On cloud hosts with ephemeral disks, set `USE_EMBEDDED_POSTGRES=false` and connect an external PostgreSQL database.
 
-Development Stage: Full-Stack Implementation Complete
+1. **Database (Free):** Create a PostgreSQL database on [Neon](https://neon.tech) or [Supabase](https://supabase.com) and push the schema + seed:
+   ```bash
+   DATABASE_URL="<your-postgres-url>" npm --prefix server run db:push
+   DATABASE_URL="<your-postgres-url>" npm --prefix server run db:seed
+   ```
+2. **App Server (Free):** Deploy to [Render](https://render.com) as a **Node Web Service**:
+   - **Build Command:** `npm install && npm --prefix server install && npm --prefix client install && npm --prefix server run db:generate && npm run build`
+   - **Start Command:** `npm start`
+   - **Environment Variables:** `DATABASE_URL`, `USE_EMBEDDED_POSTGRES=false`, `NODE_ENV=production`, `JWT_SECRET`, `FILE_SIGNING_SECRET`, `APP_ORIGIN=https://<your-app>.onrender.com`
 
-WaterWatch is intended to be a production-oriented operational platform, not merely an informational website or static dashboard.
+---
 
-11. License
+## License
 
 MIT License — see [LICENSE](LICENSE).

@@ -10,7 +10,7 @@ let pgInstance: EmbeddedPostgres | null = null;
 function isPortOpen(port: number, host = '127.0.0.1'): Promise<boolean> {
   return new Promise((resolve) => {
     const socket = new net.Socket();
-    socket.setTimeout(800);
+    socket.setTimeout(500);
     socket.once('connect', () => {
       socket.destroy();
       resolve(true);
@@ -26,8 +26,34 @@ function isPortOpen(port: number, host = '127.0.0.1'): Promise<boolean> {
   });
 }
 
-async function ensureDatabaseExists(dbName = 'waterwatch'): Promise<void> {
-  const adminUrl = new URL(env.databaseUrl);
+function canBindPort(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const srv = net.createServer();
+    srv.once('error', () => resolve(false));
+    srv.listen(port, '127.0.0.1', () => {
+      srv.close(() => resolve(true));
+    });
+  });
+}
+
+async function pickAvailablePort(preferredPort: number): Promise<number> {
+  const candidates = [preferredPort, 55432, 55433, 55434, 5433, 5434];
+  for (const p of candidates) {
+    if (await canBindPort(p)) return p;
+  }
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const addr = srv.address();
+      const port = typeof addr === 'object' && addr ? addr.port : 55432;
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
+async function ensureDatabaseExists(connectionUrl: string, dbName = 'waterwatch'): Promise<void> {
+  const adminUrl = new URL(connectionUrl);
   adminUrl.pathname = '/postgres';
   adminUrl.search = '';
   const client = new Client({ connectionString: adminUrl.toString() });
@@ -45,10 +71,23 @@ async function ensureDatabaseExists(dbName = 'waterwatch'): Promise<void> {
 export async function startEmbeddedPostgresIfNeeded(): Promise<void> {
   if (!env.useEmbeddedPostgres) return;
 
-  const alreadyRunning = await isPortOpen(env.embeddedPgPort);
-  if (alreadyRunning) {
+  if (await isPortOpen(env.embeddedPgPort)) {
     return;
   }
+
+  const activePort = await pickAvailablePort(env.embeddedPgPort);
+  if (activePort !== env.embeddedPgPort) {
+    console.warn(
+      `[db] Port ${env.embeddedPgPort} unavailable; starting embedded PostgreSQL on port ${activePort}`
+    );
+  }
+
+  const url = new URL(env.databaseUrl);
+  url.port = String(activePort);
+  const resolvedUrl = url.toString();
+  env.databaseUrl = resolvedUrl;
+  env.embeddedPgPort = activePort;
+  process.env.DATABASE_URL = resolvedUrl;
 
   fs.mkdirSync(env.embeddedPgDir, { recursive: true });
   const pgVersionFile = path.join(env.embeddedPgDir, 'PG_VERSION');
@@ -58,7 +97,7 @@ export async function startEmbeddedPostgresIfNeeded(): Promise<void> {
     databaseDir: env.embeddedPgDir,
     user: 'postgres',
     password: 'postgres',
-    port: env.embeddedPgPort,
+    port: activePort,
     persistent: true,
     initdbFlags: ['--encoding=UTF8', '--locale=C'],
   });
@@ -67,8 +106,10 @@ export async function startEmbeddedPostgresIfNeeded(): Promise<void> {
     await pgInstance.initialise();
   }
   await pgInstance.start();
-  await ensureDatabaseExists('waterwatch');
-  console.log(`[db] Embedded PostgreSQL active on 127.0.0.1:${env.embeddedPgPort} (dir: ${env.embeddedPgDir})`);
+  await ensureDatabaseExists(resolvedUrl, 'waterwatch');
+  console.log(
+    `[db] Embedded PostgreSQL active on 127.0.0.1:${activePort} (dir: ${env.embeddedPgDir})`
+  );
 }
 
 export async function stopEmbeddedPostgres(): Promise<void> {
@@ -78,7 +119,6 @@ export async function stopEmbeddedPostgres(): Promise<void> {
   }
 }
 
-// Allow running standalone (`npm run db:local`) so Prisma CLI commands can connect
 const isDirectRun =
   process.argv[1] && path.resolve(process.argv[1]).endsWith('localPostgres.ts');
 
