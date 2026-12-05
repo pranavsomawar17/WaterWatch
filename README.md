@@ -123,31 +123,87 @@ Privacy-conscious public reporting.
 Reliable issue history and audit logs.
 Offline-first field workflows.
 Accessible and easy-to-understand interfaces.
-9. Installation and Development
+## 9. How to Run This Project
 
-WaterWatch is a full-stack TypeScript monorepo (server/ + client/) powered by PostgreSQL + Prisma, Express REST API, React + Vite PWA, Leaflet + OpenStreetMap, Recharts, IndexedDB offline sync, and full multilingual support (English, Hindi, Marathi).
+WaterWatch is a full-stack TypeScript monorepo (`server/` + `client/`) powered by PostgreSQL + Prisma, Express REST API, React + Vite PWA, Leaflet + OpenStreetMap, Recharts, IndexedDB offline sync, and full multilingual support (**English**, **हिन्दी (Hindi)**, **मराठी (Marathi)**).
 
-Quick Start (Zero-Setup Local PostgreSQL):
-1. Copy .env.example to .env (already configured in .env with USE_EMBEDDED_POSTGRES=true for zero-setup local PostgreSQL in .pgdata/). For external Docker PostGIS, set USE_EMBEDDED_POSTGRES=false and run: docker compose up -d
-2. Install dependencies:
+### Prerequisites
+- **Node.js 20+** and **npm**
+- *(Optional)* Docker / Docker Compose if using an external PostGIS container instead of the built-in local PostgreSQL.
+
+### Option A: Quick Start (Zero-Setup Local PostgreSQL)
+
+By default, `.env` has `USE_EMBEDDED_POSTGRES=true`, which automatically runs a real local PostgreSQL instance and persists data in `.pgdata/`.
+
+1. **Configure environment variables** (already created in `.env`):
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Install dependencies** (root, server, and client):
+   ```bash
    npm install && npm --prefix server install && npm --prefix client install
-3. Sync database schema and seed initial data:
-   npm --prefix server run db:sync && npm run db:seed
-4. Start development servers (API :4000, Web :5173) or build & run unified server (:4000):
+   ```
+
+3. **Initialize database schema and seed sample rural water data**:
+   ```bash
+   npm --prefix server run db:sync
+   npm run db:seed
+   ```
+
+4. **Start the application**:
+   - **Development mode** (hot-reload API on `:4000` + Vite PWA on `:5173`):
+     ```bash
+     npm run dev
+     ```
+     Open **http://localhost:5173** in your browser.
+   - **Production mode** (builds React PWA and serves everything from `:4000`):
+     ```bash
+     npm run build && npm start
+     ```
+     Open **http://localhost:4000** in your browser.
+
+### Option B: Using Docker PostgreSQL / PostGIS
+
+1. In `.env`, set `USE_EMBEDDED_POSTGRES=false` and update `DATABASE_URL` to match `docker-compose.yml`:
+   ```env
+   DATABASE_URL="postgresql://waterwatch:waterwatch_dev_password@localhost:5432/waterwatch?schema=public"
+   USE_EMBEDDED_POSTGRES=false
+   ```
+2. Start PostgreSQL + PostGIS and push the schema:
+   ```bash
+   docker compose up -d
+   npm --prefix server run db:push
+   npm run db:seed
    npm run dev
-   npm run build && npm start
-5. Run automated tests:
-   npm test
+   ```
 
-Seeded Staff Accounts (Password: WaterWatch@2026):
-- superadmin@waterwatch.org (Super Administrator)
-- admin@waterwatch.org (Organization Administrator)
-- committee@waterwatch.org (Water Committee Member)
-- inspector@waterwatch.org (Field Inspector)
-- worker@waterwatch.org (Repair Worker)
-- bhima.admin@waterwatch.org (Secondary Organization Administrator)
+### Running Tests & Database Backups
+- **Run all backend PostgreSQL & frontend i18n tests**:
+  ```bash
+  npm test
+  ```
+- **Create a SQL backup** (when `pg_dump` is installed) or download JSON backup from **Settings → Database Backup** (`/api/admin/backup`):
+  ```bash
+  ./scripts/backup-db.sh
+  ```
 
-Public residents do not need an account and can report issues via /report or /source/WW-00001.
+### Seeded Staff Accounts & Public Access
+- **Public Reporting Portal (No Login Required)**: `/report` or scan/open a water source QR URL such as `/source/WW-00001` (archived example: `/source/WW-00010`).
+- **Staff Login** (`/login`) — Password for all seeded accounts: `WaterWatch@2026`
+  - `superadmin@waterwatch.org` — Super Administrator
+  - `admin@waterwatch.org` — Organization Administrator (Sahyadri Gram Panchayat Water Board)
+  - `committee@waterwatch.org` — Water Committee Member
+  - `inspector@waterwatch.org` — Field Inspector
+  - `worker@waterwatch.org` — Repair Worker
+  - `bhima.admin@waterwatch.org` — Organization Administrator (Bhima Valley Rural Water Trust)
+
+### Free Cloud Deployment (Neon + Render)
+1. Create a free PostgreSQL database on **Neon** (`neon.tech`), copy the connection string, and run `DATABASE_URL="<neon-url>" npm --prefix server run db:push && DATABASE_URL="<neon-url>" npm --prefix server run db:seed`.
+2. Deploy as a free **Node Web Service** on **Render** (`render.com`):
+   - **Build Command**: `npm install && npm --prefix server install && npm --prefix client install && npm --prefix server run db:generate && npm run build`
+   - **Start Command**: `npm start`
+   - **Env Vars**: `DATABASE_URL`, `USE_EMBEDDED_POSTGRES=false`, `NODE_ENV=production`, `JWT_SECRET`, `FILE_SIGNING_SECRET`, `APP_ORIGIN=https://<your-app>.onrender.com`.
 
 10. Project Status
 
@@ -157,4 +213,4 @@ WaterWatch is intended to be a production-oriented operational platform, not mer
 
 11. License
 
-License to be determined.
+MIT License — see [LICENSE](LICENSE).

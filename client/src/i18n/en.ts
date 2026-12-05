@@ -337,6 +337,12 @@ export const en = {
     overdueInspectionMsg: 'Inspection {{code}} for {{sourceName}} is overdue.',
     inspectionAlertTitle: 'Inspection alert: {{sourceCode}}',
     inspectionAlertMsg: 'Inspection {{code}} for {{sourceName}} reported {{result}}.',
+    popupNewTitle: 'New Water Issue Reported!',
+    popupCriticalTitle: 'CRITICAL Water Issue Alert!',
+    popupViewIssue: 'View Issue',
+    popupDismiss: 'Dismiss',
+    popupJustReported: 'New report submitted for {{sourceName}} ({{sourceCode}})',
+    popupMoreQueued: '+{{count}} more new alert(s)',
   },
   users: {
     title: 'Users & Access Control',

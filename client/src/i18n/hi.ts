@@ -337,6 +337,12 @@ export const hi = {
     overdueInspectionMsg: '{{sourceName}} का निरीक्षण {{code}} समय से पीछे है।',
     inspectionAlertTitle: 'निरीक्षण चेतावनी: {{sourceCode}}',
     inspectionAlertMsg: '{{sourceName}} के निरीक्षण {{code}} में {{result}} पाया गया।',
+    popupNewTitle: 'नई जल समस्या दर्ज हुई!',
+    popupCriticalTitle: 'अति गंभीर जल समस्या चेतावनी!',
+    popupViewIssue: 'समस्या देखें',
+    popupDismiss: 'बंद करें',
+    popupJustReported: '{{sourceName}} ({{sourceCode}}) पर नई शिकायत प्राप्त हुई',
+    popupMoreQueued: '+{{count}} और नई सूचनाएँ',
   },
   users: {
     title: 'उपयोगकर्ता एवं अधिकार',

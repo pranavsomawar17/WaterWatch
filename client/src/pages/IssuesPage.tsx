@@ -58,7 +58,7 @@ interface StaffMember {
 export const IssuesPage: React.FC = () => {
   const { t } = useTranslation();
   const { hasRole } = useAuth();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [issues, setIssues] = useState<Issue[]>([]);
   const [sources, setSources] = useState<WaterSource[]>([]);
@@ -113,7 +113,29 @@ export const IssuesPage: React.FC = () => {
 
   useEffect(() => {
     loadIssues();
+    window.addEventListener('waterwatch:issue-created', loadIssues);
+    return () => window.removeEventListener('waterwatch:issue-created', loadIssues);
   }, [loadIssues]);
+
+  const openIssueDetail = useCallback(async (issueId: string) => {
+    const res = await apiRequest<{ issue: Issue }>(`/api/issues/${issueId}`);
+    setSelectedIssue(res.issue);
+    setEditStatus(res.issue.status);
+    setEditPriority(res.issue.priority);
+    setInternalNotes(res.issue.internalNotes || '');
+    setResolutionNotes(res.issue.resolutionNotes || '');
+    setStatusNote('');
+  }, []);
+
+  useEffect(() => {
+    const issueIdParam = searchParams.get('issueId');
+    if (issueIdParam) {
+      openIssueDetail(issueIdParam).catch(() => {});
+      const next = new URLSearchParams(searchParams);
+      next.delete('issueId');
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams, openIssueDetail]);
 
   useEffect(() => {
     apiRequest<{ sources: WaterSource[] }>('/api/sources?all=true')
@@ -130,16 +152,6 @@ export const IssuesPage: React.FC = () => {
       })
       .catch(() => {});
   }, []);
-
-  const openIssueDetail = async (issueId: string) => {
-    const res = await apiRequest<{ issue: Issue }>(`/api/issues/${issueId}`);
-    setSelectedIssue(res.issue);
-    setEditStatus(res.issue.status);
-    setEditPriority(res.issue.priority);
-    setInternalNotes(res.issue.internalNotes || '');
-    setResolutionNotes(res.issue.resolutionNotes || '');
-    setStatusNote('');
-  };
 
   const handleUpdateIssue = async (overrideStatus?: IssueStatus) => {
     if (!selectedIssue) return;

@@ -20,6 +20,7 @@ import {
 import { HttpError } from '../middleware/errorHandler.js';
 import { recordAuditLog } from '../utils/audit.js';
 import { generateNextCode } from '../utils/codes.js';
+import { eventBus } from '../utils/eventBus.js';
 import { notifyOrgStaff, notifyUser } from '../utils/notifications.js';
 import {
   createUploader,
@@ -335,10 +336,26 @@ issuesRouter.post(
             },
           },
           include: {
-            waterSource: { select: { id: true, sourceCode: true, name: true } },
+            waterSource: {
+              select: { id: true, sourceCode: true, name: true, communityName: true },
+            },
             photos: true,
           },
         });
+      });
+
+      eventBus.emitNewIssue({
+        organizationId: source.organizationId,
+        issueId: issue.id,
+        issueCode: issue.issueCode,
+        sourceCode: source.sourceCode,
+        sourceName: source.name,
+        communityName: source.communityName,
+        category: issue.category,
+        priority: issue.priority,
+        description: issue.description,
+        reportedAt: issue.reportedAt.toISOString(),
+        reporterName: req.user!.fullName,
       });
 
       await notifyOrgStaff({

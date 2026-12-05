@@ -1,0 +1,39 @@
+name: WaterWatch CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm --prefix server install
+          npm --prefix client install
+
+      - name: Prepare environment and PostgreSQL schema
+        run: |
+          cp .env.example .env
+          npm --prefix server run db:generate
+          npm --prefix server run db:sync
+          npm run db:seed
+
+      - name: Build server and client PWA
+        run: npm run build
+
+      - name: Run automated tests
+        run: npm test

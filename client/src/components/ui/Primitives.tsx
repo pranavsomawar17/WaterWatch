@@ -94,7 +94,7 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variants = {
     primary:
-      'bg-water-700 hover:bg-water-800 text-white shadow-sm disabled:opacity-50',
+      'bg-[var(--role-accent,#0d5c75)] hover:bg-[var(--role-accent-hover,#0f4c61)] text-white shadow-sm disabled:opacity-50',
     secondary:
       'bg-teal-600 hover:bg-teal-700 text-white shadow-sm disabled:opacity-50',
     outline:

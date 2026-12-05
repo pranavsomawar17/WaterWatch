@@ -337,6 +337,12 @@ export const mr = {
     overdueInspectionMsg: '{{sourceName}} ची तपासणी {{code}} मुदतीपेक्षा मागे आहे.',
     inspectionAlertTitle: 'तपासणी सूचना: {{sourceCode}}',
     inspectionAlertMsg: '{{sourceName}} च्या तपासणीत {{code}} मध्ये {{result}} आढळले.',
+    popupNewTitle: 'नवीन पाणी तक्रार नोंदवली गेली!',
+    popupCriticalTitle: 'अत्यंत गंभीर पाणी तक्रार सूचना!',
+    popupViewIssue: 'तक्रार पहा',
+    popupDismiss: 'बंद करा',
+    popupJustReported: '{{sourceName}} ({{sourceCode}}) साठी नवीन तक्रार आली आहे',
+    popupMoreQueued: '+{{count}} आणखी नवीन सूचना',
   },
   users: {
     title: 'वापरकर्ते आणि अधिकार',

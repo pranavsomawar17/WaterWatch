@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { prisma } from '../db/prisma.js';
 import { HttpError } from '../middleware/errorHandler.js';
 import { generateNextCode } from '../utils/codes.js';
+import { eventBus } from '../utils/eventBus.js';
 import { notifyOrgStaff } from '../utils/notifications.js';
 import {
   createUploader,
@@ -208,9 +209,25 @@ publicRouter.post(
             },
           },
           include: {
-            waterSource: { select: { sourceCode: true, name: true } },
+            waterSource: {
+              select: { sourceCode: true, name: true, communityName: true },
+            },
           },
         });
+      });
+
+      eventBus.emitNewIssue({
+        organizationId: source.organizationId,
+        issueId: issue.id,
+        issueCode: issue.issueCode,
+        sourceCode: source.sourceCode,
+        sourceName: source.name,
+        communityName: source.communityName,
+        category: issue.category,
+        priority: issue.priority,
+        description: issue.description,
+        reportedAt: issue.reportedAt.toISOString(),
+        reporterName: issue.reporterName,
       });
 
       const isCritical = priority === IssuePriority.CRITICAL;

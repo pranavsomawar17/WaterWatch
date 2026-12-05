@@ -19,6 +19,31 @@
   border: none;
 }
 
+.role-themed-app[data-role="SUPER_ADMIN"] {
+  --role-accent: #4f46e5;
+  --role-accent-hover: #4338ca;
+}
+
+.role-themed-app[data-role="ORG_ADMIN"] {
+  --role-accent: #0284c7;
+  --role-accent-hover: #0369a1;
+}
+
+.role-themed-app[data-role="COMMITTEE_MEMBER"] {
+  --role-accent: #059669;
+  --role-accent-hover: #047857;
+}
+
+.role-themed-app[data-role="INSPECTOR"] {
+  --role-accent: #0891b2;
+  --role-accent-hover: #0e7490;
+}
+
+.role-themed-app[data-role="REPAIR_WORKER"] {
+  --role-accent: #d97706;
+  --role-accent-hover: #b45309;
+}
+
 @media print {
   .no-print {
     display: none !important;

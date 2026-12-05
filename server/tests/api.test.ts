@@ -61,7 +61,7 @@ afterAll(async () => {
   }
   await prisma.$disconnect();
   await stopEmbeddedPostgres();
-});
+}, 30000);
 
 describe('WaterWatch Full-Stack PostgreSQL API', () => {
   it('verifies health check and PostgreSQL connectivity', async () => {
@@ -285,5 +285,10 @@ describe('WaterWatch Full-Stack PostgreSQL API', () => {
     expect(backupRes.status).toBe(200);
     const parsed = JSON.parse(backupRes.text);
     expect(parsed.counts.waterSources).toBeGreaterThan(0);
+  });
+
+  it('rejects unauthenticated access to live SSE notification stream', async () => {
+    const res = await request(app).get('/api/notifications/stream');
+    expect(res.status).toBe(401);
   });
 });

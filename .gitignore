@@ -1,10 +1,26 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
 build/
+client/dev-dist/
+
+# Environment & secrets
 .env
+.env.local
+.env.*.local
+!.env.example
+
+# Local PostgreSQL & runtime uploads/backups
 .pgdata/
 server/uploads/
 uploads/
+backups/
+
+# Personal notes & OS/editor files
+ToDO
 *.log
 .DS_Store
+Thumbs.db
 coverage/
