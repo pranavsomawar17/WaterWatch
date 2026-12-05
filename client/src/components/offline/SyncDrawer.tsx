@@ -27,7 +27,7 @@ export const SyncDrawer: React.FC<{
   return (
     <Modal open={open} onClose={onClose} title={t('offline.queueTitle')} maxWidth="max-w-xl">
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 border border-slate-200 dark:border-slate-700">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-neutral-800 p-3.5 border border-slate-200 dark:border-neutral-700">
           <div className="flex items-center gap-2.5 text-sm">
             {isOnline ? (
               <CheckCircle2 className="h-5 w-5 text-emerald-600" />
@@ -38,7 +38,7 @@ export const SyncDrawer: React.FC<{
               <p className="font-semibold">
                 {isOnline ? t('offline.online') : t('offline.offline')}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-neutral-300">
                 {t('offline.queueSubtitle')}
               </p>
             </div>
@@ -54,7 +54,7 @@ export const SyncDrawer: React.FC<{
         </div>
 
         {queueItems.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 dark:border-neutral-700 p-8 text-center text-sm text-slate-500">
             {t('offline.emptyQueue')}
           </div>
         ) : (
@@ -65,12 +65,12 @@ export const SyncDrawer: React.FC<{
                 className={`rounded-xl border p-4 ${
                   item.status === 'CONFLICT'
                     ? 'border-rose-300 bg-rose-50/70 dark:border-rose-800 dark:bg-rose-950/30'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                    : 'border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-sm text-slate-900 dark:text-white">
+                    <p className="font-semibold text-sm text-slate-900 dark:text-neutral-100">
                       {item.label}
                     </p>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -113,13 +113,13 @@ export const SyncDrawer: React.FC<{
                 )}
 
                 {item.status === 'CONFLICT' && (
-                  <div className="mt-3 rounded-lg border border-rose-200 dark:border-rose-800 bg-white dark:bg-slate-900 p-3 space-y-2">
+                  <div className="mt-3 rounded-lg border border-rose-200 dark:border-rose-800 bg-white dark:bg-neutral-900 p-3 space-y-2">
                     <div className="flex items-center gap-2 text-xs font-semibold text-rose-700 dark:text-rose-300">
                       <AlertTriangle className="h-4 w-4 shrink-0" />
                       <span>{t('offline.conflictAlert')}</span>
                     </div>
                     {item.conflictDetails?.serverStatus && (
-                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                      <p className="text-xs text-slate-600 dark:text-neutral-300">
                         Server status: <strong>{item.conflictDetails.serverStatus}</strong> (
                         {new Date(item.conflictDetails.serverUpdatedAt).toLocaleString()})
                       </p>

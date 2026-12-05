@@ -96,7 +96,7 @@ export const OrganizationsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('organizations.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('organizations.subtitle')}</p>
@@ -134,7 +134,7 @@ export const OrganizationsPage: React.FC = () => {
               </div>
             </div>
             {org._count && (
-              <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs text-center">
+              <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-neutral-800 p-3 text-xs text-center">
                 <div>
                   <span className="text-slate-500 block">{t('nav.sources')}</span>
                   <strong className="text-base">{org._count.waterSources}</strong>
@@ -163,9 +163,9 @@ export const OrganizationsPage: React.FC = () => {
           {communities.map((c) => (
             <div
               key={c.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-xs space-y-1"
+              className="rounded-xl border border-slate-200 dark:border-neutral-700 p-3.5 text-xs space-y-1"
             >
-              <p className="font-bold text-sm text-slate-900 dark:text-white">
+              <p className="font-bold text-sm text-slate-900 dark:text-neutral-100">
                 {c.name}
               </p>
               {(c.nameHi || c.nameMr) && (
@@ -200,7 +200,7 @@ export const OrganizationsPage: React.FC = () => {
               required
               value={orgName}
               onChange={(e) => setOrgName(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -210,7 +210,7 @@ export const OrganizationsPage: React.FC = () => {
               required
               value={orgCode}
               onChange={(e) => setOrgCode(e.target.value.toUpperCase())}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm uppercase"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm uppercase"
             />
           </div>
           <div>
@@ -218,7 +218,7 @@ export const OrganizationsPage: React.FC = () => {
             <select
               value={orgType}
               onChange={(e) => setOrgType(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               <option value="GRAM_PANCHAYAT">Gram Panchayat</option>
               <option value="MUNICIPALITY">Municipality</option>
@@ -233,14 +233,14 @@ export const OrganizationsPage: React.FC = () => {
               value={orgDistrict}
               onChange={(e) => setOrgDistrict(e.target.value)}
               placeholder={t('organizations.district')}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
             <input
               type="text"
               value={orgState}
               onChange={(e) => setOrgState(e.target.value)}
               placeholder={t('organizations.state')}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -267,7 +267,7 @@ export const OrganizationsPage: React.FC = () => {
               required
               value={commName}
               onChange={(e) => setCommName(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -277,7 +277,7 @@ export const OrganizationsPage: React.FC = () => {
                 type="text"
                 value={commNameHi}
                 onChange={(e) => setCommNameHi(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -286,7 +286,7 @@ export const OrganizationsPage: React.FC = () => {
                 type="text"
                 value={commNameMr}
                 onChange={(e) => setCommNameMr(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -296,28 +296,28 @@ export const OrganizationsPage: React.FC = () => {
               value={commBlock}
               onChange={(e) => setCommBlock(e.target.value)}
               placeholder={t('organizations.block')}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
             <input
               type="text"
               value={commDistrict}
               onChange={(e) => setCommDistrict(e.target.value)}
               placeholder={t('organizations.district')}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
             <input
               type="number"
               value={commPop}
               onChange={(e) => setCommPop(e.target.value)}
               placeholder={t('organizations.population')}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           {user?.role === 'SUPER_ADMIN' && (
             <select
               value={commOrgId}
               onChange={(e) => setCommOrgId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               {orgs.map((o) => (
                 <option key={o.id} value={o.id}>

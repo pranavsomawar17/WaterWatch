@@ -254,6 +254,8 @@ export const mr = {
     statusHistory: 'स्थिती बदलांचा इतिहास',
     linkedRepairs: 'जोडलेली दुरुस्ती कामे',
     updateStatus: 'स्थिती व नोंदी अद्ययावत करा',
+    startDate: 'सुरुवातीची तारीख',
+    endDate: 'शेवटची तारीख',
   },
   repairs: {
     title: 'दुरुस्ती व्यवस्थापन',

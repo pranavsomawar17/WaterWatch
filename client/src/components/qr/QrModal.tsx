@@ -89,7 +89,7 @@ export const QrModal: React.FC<{
   return (
     <Modal open={Boolean(source)} onClose={onClose} title={t('sources.qrCode')} maxWidth="max-w-md">
       <div className="flex flex-col items-center text-center space-y-4">
-        <div className="w-full rounded-2xl border-2 border-water-700 bg-white p-5 text-slate-900 shadow-sm">
+        <div className="w-full rounded-xl border-2 border-water-700 bg-white p-5 text-slate-900">
           <div className="flex items-center justify-center gap-2 text-water-700 font-extrabold tracking-wide text-lg">
             <Droplets className="h-5 w-5" />
             <span>WATERWATCH</span>

@@ -123,7 +123,7 @@ export const UsersPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('users.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('users.subtitle')}</p>
@@ -139,7 +139,7 @@ export const UsersPage: React.FC = () => {
       ) : (
         <Card className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500">
+            <thead className="border-b border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">{t('users.fullName')}</th>
                 <th className="px-4 py-3">{t('users.role')}</th>
@@ -148,11 +148,11 @@ export const UsersPage: React.FC = () => {
                 <th className="px-4 py-3">{t('app.actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-neutral-700">
               {users.map((u) => (
                 <tr key={u.id}>
                   <td className="px-4 py-3">
-                    <p className="font-bold text-slate-900 dark:text-white">
+                    <p className="font-bold text-slate-900 dark:text-neutral-100">
                       {u.fullName}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -232,7 +232,7 @@ export const UsersPage: React.FC = () => {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -242,7 +242,7 @@ export const UsersPage: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -253,7 +253,7 @@ export const UsersPage: React.FC = () => {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -262,7 +262,7 @@ export const UsersPage: React.FC = () => {
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -271,7 +271,7 @@ export const UsersPage: React.FC = () => {
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as RoleName)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {allowedRoles.map((r) => (
                   <option key={r} value={r}>
@@ -289,7 +289,7 @@ export const UsersPage: React.FC = () => {
                 onChange={(e) =>
                   setPreferredLanguage(e.target.value as 'en' | 'hi' | 'mr')
                 }
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 <option value="en">English</option>
                 <option value="hi">हिन्दी</option>
@@ -305,7 +305,7 @@ export const UsersPage: React.FC = () => {
               <select
                 value={organizationId}
                 onChange={(e) => setOrganizationId(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {organizations.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -349,7 +349,7 @@ export const UsersPage: React.FC = () => {
               minLength={8}
               value={resetNewPass}
               onChange={(e) => setResetNewPass(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2">

@@ -272,7 +272,7 @@ export const InspectionsPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('inspections.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('inspections.subtitle')}</p>
@@ -299,7 +299,7 @@ export const InspectionsPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 gap-1">
+      <div className="inline-flex rounded-xl border border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-1 gap-1">
         {(['SCHEDULED', 'COMPLETED', 'CALENDAR'] as const).map((tb) => (
           <button
             key={tb}
@@ -308,7 +308,7 @@ export const InspectionsPage: React.FC = () => {
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
               tab === tb
                 ? 'bg-water-700 text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                : 'text-slate-600 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-neutral-800'
             }`}
           >
             {tb === 'SCHEDULED'
@@ -326,7 +326,7 @@ export const InspectionsPage: React.FC = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {calendarGroups.map(([dateStr, items]) => (
             <Card key={dateStr} className="p-4 space-y-3">
-              <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+              <div className="flex items-center gap-2 border-b border-slate-100 dark:border-neutral-700 pb-2">
                 <Calendar className="h-4 w-4 text-water-700" />
                 <span className="font-bold text-sm">
                   {new Date(dateStr).toLocaleDateString(undefined, {
@@ -341,7 +341,7 @@ export const InspectionsPage: React.FC = () => {
                 {items.map((ins) => (
                   <div
                     key={ins.id}
-                    className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-2.5 text-xs space-y-1"
+                    className="rounded-lg bg-slate-50 dark:bg-neutral-800 p-2.5 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold">{ins.inspectionCode}</span>
@@ -368,11 +368,11 @@ export const InspectionsPage: React.FC = () => {
           {(tab === 'SCHEDULED' ? scheduledList : completedList).length === 0 ? (
             <EmptyState />
           ) : (
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="space-y-3">
               {(tab === 'SCHEDULED' ? scheduledList : completedList).map((ins) => (
                 <Card
                   key={ins.id}
-                  className={`p-5 space-y-3 ${
+                  className={`w-full rounded-lg p-5 space-y-3 ${
                     ins.isOverdue ? 'border-rose-300 bg-rose-50/30 dark:bg-rose-950/10' : ''
                   }`}
                 >
@@ -392,7 +392,7 @@ export const InspectionsPage: React.FC = () => {
                       </div>
                       <Link
                         to={`/app/sources/${ins.waterSource.sourceCode}`}
-                        className="block text-base font-bold text-slate-900 dark:text-white mt-1 hover:text-water-700"
+                        className="block text-base font-bold text-slate-900 dark:text-neutral-100 mt-1 hover:text-water-700"
                       >
                         {ins.waterSource.name} ({ins.waterSource.sourceCode})
                       </Link>
@@ -406,7 +406,7 @@ export const InspectionsPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                  <div className="text-xs text-slate-600 dark:text-neutral-200 space-y-1">
                     <p>
                       <strong>{t('inspections.inspector')}:</strong>{' '}
                       {ins.inspector?.fullName || 'Unassigned'}
@@ -428,7 +428,7 @@ export const InspectionsPage: React.FC = () => {
                   )}
 
                   {ins.status === 'SCHEDULED' && (
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                    <div className="pt-2 border-t border-slate-100 dark:border-neutral-700 flex justify-end">
                       <Button size="sm" onClick={() => openComplete(ins, false)}>
                         <CheckCircle2 className="h-4 w-4" />
                         {t('inspections.completeInspection')}
@@ -456,7 +456,7 @@ export const InspectionsPage: React.FC = () => {
               required
               value={schedSourceId}
               onChange={(e) => setSchedSourceId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               {sources.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -472,7 +472,7 @@ export const InspectionsPage: React.FC = () => {
             <select
               value={schedInspectorId}
               onChange={(e) => setSchedInspectorId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               <option value="">-- {t('app.optional')} --</option>
               {inspectors.map((ins) => (
@@ -491,7 +491,7 @@ export const InspectionsPage: React.FC = () => {
               required
               value={schedDate}
               onChange={(e) => setSchedDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -502,7 +502,7 @@ export const InspectionsPage: React.FC = () => {
               rows={2}
               value={schedObs}
               onChange={(e) => setSchedObs(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2">
@@ -538,7 +538,7 @@ export const InspectionsPage: React.FC = () => {
                 required
                 value={adHocSourceId}
                 onChange={(e) => setAdHocSourceId(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {sources.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -549,8 +549,8 @@ export const InspectionsPage: React.FC = () => {
             </div>
           )}
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
-            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+          <div className="rounded-xl border border-slate-200 dark:border-neutral-700 p-3.5 space-y-2">
+            <p className="text-xs font-bold text-slate-700 dark:text-neutral-100">
               {t('inspections.checklistTitle')}
             </p>
             {CHECKLIST_KEYS.map((key) => (
@@ -576,7 +576,7 @@ export const InspectionsPage: React.FC = () => {
               <select
                 value={result}
                 onChange={(e) => setResult(e.target.value as InspectionResult)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {RESULTS.map((r) => (
                   <option key={r} value={r}>
@@ -594,7 +594,7 @@ export const InspectionsPage: React.FC = () => {
                 onChange={(e) =>
                   setSourceCondition(e.target.value as WaterSourceStatus)
                 }
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {SOURCE_CONDITIONS.map((st) => (
                   <option key={st} value={st}>
@@ -613,7 +613,7 @@ export const InspectionsPage: React.FC = () => {
               type="date"
               value={nextInspectionDate}
               onChange={(e) => setNextInspectionDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
 
@@ -625,7 +625,7 @@ export const InspectionsPage: React.FC = () => {
               rows={3}
               value={observations}
               onChange={(e) => setObservations(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
 

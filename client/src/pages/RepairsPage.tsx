@@ -192,14 +192,14 @@ export const RepairsPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('repairs.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('repairs.subtitle')}</p>
         </div>
 
         {user?.role !== 'REPAIR_WORKER' && (
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-900">
+          <div className="inline-flex rounded-lg border border-slate-200 dark:border-neutral-700 p-0.5 bg-white dark:bg-neutral-900">
             <button
               type="button"
               onClick={() => setMineOnly(false)}
@@ -233,9 +233,9 @@ export const RepairsPage: React.FC = () => {
       ) : repairs.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="space-y-3">
           {repairs.map((rep) => (
-            <Card key={rep.id} className="p-5 space-y-3">
+            <Card key={rep.id} className="w-full rounded-lg p-5 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
@@ -247,7 +247,7 @@ export const RepairsPage: React.FC = () => {
                   </div>
                   <Link
                     to={`/app/sources/${rep.waterSource.sourceCode}`}
-                    className="block text-base font-bold text-slate-900 dark:text-white mt-1 hover:text-water-700"
+                    className="block text-base font-bold text-slate-900 dark:text-neutral-100 mt-1 hover:text-water-700"
                   >
                     {rep.waterSource.name} ({rep.waterSource.sourceCode})
                   </Link>
@@ -257,13 +257,13 @@ export const RepairsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-neutral-800 p-3 text-xs space-y-1">
                 <p>
                   <strong>{rep.issue.issueCode}:</strong>{' '}
                   {t(`issueCategories.${rep.issue.category}`)}
                 </p>
                 {rep.issue.description && (
-                  <p className="text-slate-600 dark:text-slate-300">
+                  <p className="text-slate-600 dark:text-neutral-200">
                     {rep.issue.description}
                   </p>
                 )}
@@ -274,8 +274,8 @@ export const RepairsPage: React.FC = () => {
               </div>
 
               {rep.records && rep.records.length > 0 && (
-                <div className="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-2 text-xs">
-                  <p className="font-bold text-slate-700 dark:text-slate-200">
+                <div className="border-t border-slate-100 dark:border-neutral-700 pt-3 space-y-2 text-xs">
+                  <p className="font-bold text-slate-700 dark:text-neutral-100">
                     {t('repairs.repairRecords')}
                   </p>
                   {rep.records.map((rec) => (
@@ -308,7 +308,7 @@ export const RepairsPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-neutral-700 pt-3">
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${rep.waterSource.latitude},${rep.waterSource.longitude}`}
                   target="_blank"
@@ -359,7 +359,7 @@ export const RepairsPage: React.FC = () => {
               required
               value={workDescription}
               onChange={(e) => setWorkDescription(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
 
@@ -371,7 +371,7 @@ export const RepairsPage: React.FC = () => {
               type="text"
               value={materialsUsed}
               onChange={(e) => setMaterialsUsed(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
 
@@ -389,7 +389,7 @@ export const RepairsPage: React.FC = () => {
                     val === 'COMPLETED' ? 'OPERATIONAL' : 'OUT_OF_SERVICE'
                   );
                 }}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 <option value="COMPLETED">{t('repairs.outcomeCompleted')}</option>
                 <option value="UNABLE_TO_COMPLETE">{t('repairs.outcomeUnable')}</option>
@@ -404,7 +404,7 @@ export const RepairsPage: React.FC = () => {
                 onChange={(e) =>
                   setResultingStatus(e.target.value as WaterSourceStatus)
                 }
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 <option value="OPERATIONAL">{t('sourceStatuses.OPERATIONAL')}</option>
                 <option value="LIMITED_SERVICE">{t('sourceStatuses.LIMITED_SERVICE')}</option>
@@ -422,7 +422,7 @@ export const RepairsPage: React.FC = () => {
               rows={2}
               value={resolutionNotes}
               onChange={(e) => setResolutionNotes(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
 

@@ -78,7 +78,7 @@ export const QrScannerModal: React.FC<{
   return (
     <Modal open={open} onClose={onClose} title={t('nav.scanQr')} maxWidth="max-w-md">
       <div className="space-y-4">
-        <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900 min-h-[240px] flex items-center justify-center">
+        <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-700 bg-slate-900 min-h-[240px] flex items-center justify-center">
           <div id="ww-qr-reader" className="w-full" />
         </div>
 
@@ -89,8 +89,8 @@ export const QrScannerModal: React.FC<{
           </div>
         )}
 
-        <form onSubmit={handleManualSubmit} className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-4">
-          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+        <form onSubmit={handleManualSubmit} className="space-y-2 border-t border-slate-200 dark:border-neutral-700 pt-4">
+          <label className="block text-xs font-semibold text-slate-600 dark:text-neutral-200">
             {t('public.enterSourceCode')}
           </label>
           <div className="flex gap-2">
@@ -99,7 +99,7 @@ export const QrScannerModal: React.FC<{
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               placeholder="WW-00001"
-              className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm uppercase"
+              className="flex-1 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm uppercase"
             />
             <Button type="submit">
               <QrCode className="h-4 w-4" />

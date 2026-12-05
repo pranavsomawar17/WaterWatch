@@ -254,6 +254,8 @@ export const en = {
     statusHistory: 'Persistent Status Timeline',
     linkedRepairs: 'Linked Repair Tasks',
     updateStatus: 'Update Status & Notes',
+    startDate: 'Start Date',
+    endDate: 'Last Date',
   },
   repairs: {
     title: 'Repair Management',

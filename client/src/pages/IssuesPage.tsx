@@ -214,7 +214,7 @@ export const IssuesPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('issues.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('issues.subtitle')}</p>
@@ -233,7 +233,7 @@ export const IssuesPage: React.FC = () => {
 
       {/* Filters */}
       <Card className="p-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 items-end">
           <div className="relative lg:col-span-2">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
             <input
@@ -241,14 +241,14 @@ export const IssuesPage: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('issues.searchPlaceholder')}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 pl-9 pr-3 py-2 text-xs"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-xs"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-2 text-xs"
           >
             <option value="">
               {t('issues.status')}: {t('app.all')}
@@ -263,7 +263,7 @@ export const IssuesPage: React.FC = () => {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-xs"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-2 text-xs"
           >
             <option value="">
               {t('issues.priority')}: {t('app.all')}
@@ -278,7 +278,7 @@ export const IssuesPage: React.FC = () => {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-xs"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-2 text-xs"
           >
             <option value="">
               {t('issues.category')}: {t('app.all')}
@@ -290,19 +290,31 @@ export const IssuesPage: React.FC = () => {
             ))}
           </select>
 
-          <input
-            type="date"
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-xs"
-          />
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-600 dark:text-neutral-300 mb-1">
+              {t('issues.startDate')}
+            </label>
+            <input
+              type="date"
+              aria-label={t('issues.startDate')}
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-2 text-xs"
+            />
+          </div>
 
-          <input
-            type="date"
-            value={dateTo}
-            onChange={(e) => setDateTo(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-xs"
-          />
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-600 dark:text-neutral-300 mb-1">
+              {t('issues.endDate')}
+            </label>
+            <input
+              type="date"
+              aria-label={t('issues.endDate')}
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-2 text-xs"
+            />
+          </div>
         </div>
       </Card>
 
@@ -313,7 +325,7 @@ export const IssuesPage: React.FC = () => {
       ) : (
         <Card className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500">
+            <thead className="border-b border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">ID</th>
                 <th className="px-4 py-3">{t('nav.sources')}</th>
@@ -323,9 +335,9 @@ export const IssuesPage: React.FC = () => {
                 <th className="px-4 py-3">{t('app.actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-neutral-700">
               {issues.map((iss) => (
-                <tr key={iss.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                <tr key={iss.id} className="hover:bg-slate-50/70 dark:hover:bg-neutral-800">
                   <td className="px-4 py-3 font-bold text-water-700 whitespace-nowrap">
                     {iss.issueCode}
                     <span className="block text-[11px] font-normal text-slate-400">
@@ -333,7 +345,7 @@ export const IssuesPage: React.FC = () => {
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-slate-900 dark:text-white">
+                    <p className="font-semibold text-slate-900 dark:text-neutral-100">
                       {iss.waterSource.name}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -378,7 +390,7 @@ export const IssuesPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2">
                 <PriorityBadge priority={selectedIssue.priority} />
                 <IssueStatusBadge status={selectedIssue.status} />
-                <span className="rounded bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-medium">
+                <span className="rounded bg-slate-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium">
                   {t(`issueCategories.${selectedIssue.category}`)}
                 </span>
               </div>
@@ -413,7 +425,7 @@ export const IssuesPage: React.FC = () => {
                 )}
             </div>
 
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+            <div className="rounded-xl bg-slate-50 dark:bg-neutral-800 p-4 text-sm space-y-2">
               <p>
                 <strong>{t('sources.sourceCode')}:</strong>{' '}
                 {selectedIssue.waterSource.sourceCode} ({selectedIssue.waterSource.communityName})
@@ -424,7 +436,7 @@ export const IssuesPage: React.FC = () => {
                 {selectedIssue.reporterContact ? ` (${selectedIssue.reporterContact})` : ''}
               </p>
               {selectedIssue.description && (
-                <p className="text-slate-700 dark:text-slate-200">{selectedIssue.description}</p>
+                <p className="text-slate-700 dark:text-neutral-100">{selectedIssue.description}</p>
               )}
             </div>
 
@@ -442,7 +454,7 @@ export const IssuesPage: React.FC = () => {
             )}
 
             {canManage && (
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+              <div className="rounded-xl border border-slate-200 dark:border-neutral-700 p-4 space-y-3">
                 <h4 className="font-bold text-sm">{t('issues.updateStatus')}</h4>
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
@@ -452,7 +464,7 @@ export const IssuesPage: React.FC = () => {
                     <select
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value as IssueStatus)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs"
+                      className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs"
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>
@@ -468,7 +480,7 @@ export const IssuesPage: React.FC = () => {
                     <select
                       value={editPriority}
                       onChange={(e) => setEditPriority(e.target.value as IssuePriority)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs"
+                      className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs"
                     >
                       {PRIORITIES.map((p) => (
                         <option key={p} value={p}>
@@ -487,7 +499,7 @@ export const IssuesPage: React.FC = () => {
                       rows={2}
                       value={internalNotes}
                       onChange={(e) => setInternalNotes(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs"
+                      className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
@@ -498,7 +510,7 @@ export const IssuesPage: React.FC = () => {
                       rows={2}
                       value={resolutionNotes}
                       onChange={(e) => setResolutionNotes(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs"
+                      className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs"
                     />
                   </div>
                 </div>
@@ -523,7 +535,7 @@ export const IssuesPage: React.FC = () => {
                         {new Date(h.createdAt).toLocaleString()}
                       </span>
                     </div>
-                    {h.note && <p className="text-slate-600 dark:text-slate-300 mt-0.5">{h.note}</p>}
+                    {h.note && <p className="text-slate-600 dark:text-neutral-200 mt-0.5">{h.note}</p>}
                   </div>
                 ))}
               </div>
@@ -548,7 +560,7 @@ export const IssuesPage: React.FC = () => {
               required
               value={assignWorkerId}
               onChange={(e) => setAssignWorkerId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               {workers.map((w) => (
                 <option key={w.id} value={w.id}>
@@ -565,7 +577,7 @@ export const IssuesPage: React.FC = () => {
               rows={3}
               value={assignNotes}
               onChange={(e) => setAssignNotes(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2">
@@ -591,7 +603,7 @@ export const IssuesPage: React.FC = () => {
               required
               value={newSourceId}
               onChange={(e) => setNewSourceId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               {sources.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -605,7 +617,7 @@ export const IssuesPage: React.FC = () => {
             <select
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value as IssueCategory)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -619,7 +631,7 @@ export const IssuesPage: React.FC = () => {
             <select
               value={newPriority}
               onChange={(e) => setNewPriority(e.target.value as IssuePriority)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             >
               {PRIORITIES.map((p) => (
                 <option key={p} value={p}>
@@ -636,7 +648,7 @@ export const IssuesPage: React.FC = () => {
               rows={3}
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">

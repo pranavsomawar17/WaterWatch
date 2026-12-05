@@ -60,7 +60,7 @@ interface AnalyticsPayload {
   }>;
 }
 
-const PIE_COLORS = ['#10b981', '#f59e0b', '#f97316', '#6366f1', '#ef4444'];
+const PIE_COLORS = ['#10b981', '#f59e0b', '#f97316', '#0284c7', '#ef4444'];
 
 export const AnalyticsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -124,7 +124,7 @@ export const AnalyticsPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('analytics.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('analytics.subtitle')}</p>
@@ -137,7 +137,7 @@ export const AnalyticsPage: React.FC = () => {
               type="date"
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-1.5"
             />
           </div>
           <div className="flex items-center gap-1.5 text-xs">
@@ -146,7 +146,7 @@ export const AnalyticsPage: React.FC = () => {
               type="date"
               value={to}
               onChange={(e) => setTo(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-1.5"
             />
           </div>
 
@@ -318,7 +318,7 @@ export const AnalyticsPage: React.FC = () => {
           <Card className="p-5 overflow-x-auto">
             <h3 className="font-bold text-sm mb-3">{t('analytics.orgPerformance')}</h3>
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+              <thead className="border-b border-slate-200 dark:border-neutral-700 text-slate-500">
                 <tr>
                   <th className="py-2">{t('sources.organization')}</th>
                   <th className="py-2">{t('dashboard.sourcesCount')}</th>
@@ -326,7 +326,7 @@ export const AnalyticsPage: React.FC = () => {
                   <th className="py-2">{t('analytics.inspectionCompliance')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-neutral-700">
                 {data.organizationPerformance.map((op) => (
                   <tr key={op.organizationId}>
                     <td className="py-2.5 font-semibold">{op.name}</td>

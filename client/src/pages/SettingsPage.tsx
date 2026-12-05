@@ -85,7 +85,7 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
         {t('settings.title')}
       </h1>
 
@@ -102,7 +102,7 @@ export const SettingsPage: React.FC = () => {
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
 
@@ -112,7 +112,7 @@ export const SettingsPage: React.FC = () => {
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
 
@@ -121,8 +121,8 @@ export const SettingsPage: React.FC = () => {
               <LanguageSwitcher />
             </div>
 
-            <div className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2">
-              <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="border-t border-slate-200 dark:border-neutral-700 pt-3 space-y-2">
+              <p className="text-xs font-bold text-slate-600 dark:text-neutral-200">
                 {t('settings.passwordSection')} ({t('app.optional')})
               </p>
               <input
@@ -130,14 +130,14 @@ export const SettingsPage: React.FC = () => {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder={t('settings.currentPassword')}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder={t('auth.newPassword')}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
 
@@ -192,7 +192,7 @@ export const SettingsPage: React.FC = () => {
               {sessions.map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-neutral-700 p-3 text-xs"
                 >
                   <div className="min-w-0">
                     <p className="font-semibold truncate">
@@ -231,7 +231,7 @@ export const SettingsPage: React.FC = () => {
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+              <thead className="border-b border-slate-200 dark:border-neutral-700 text-slate-500">
                 <tr>
                   <th className="py-2">Time</th>
                   <th className="py-2">User</th>
@@ -239,7 +239,7 @@ export const SettingsPage: React.FC = () => {
                   <th className="py-2">Entity</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-neutral-700">
                 {auditLogs.map((log) => (
                   <tr key={log.id}>
                     <td className="py-2 text-slate-500">

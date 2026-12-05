@@ -254,6 +254,8 @@ export const hi = {
     statusHistory: 'स्थिति बदलाव इतिहास',
     linkedRepairs: 'जुड़े मरम्मत कार्य',
     updateStatus: 'स्थिति व टिप्पणी अपडेट करें',
+    startDate: 'प्रारंभ तिथि',
+    endDate: 'अंतिम तिथि',
   },
   repairs: {
     title: 'मरम्मत प्रबंधन',

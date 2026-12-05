@@ -42,7 +42,7 @@ export const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) =
 
   return (
     <div
-      className="inline-flex items-center rounded-full border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#161618] p-0.5 shadow-sm"
+      className="inline-flex items-center rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-0.5"
       role="group"
       aria-label="Language selector"
     >
@@ -52,10 +52,10 @@ export const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) =
           type="button"
           onClick={() => setAppLanguage(l.code)}
           className={cn(
-            'px-2.5 py-1 text-xs font-semibold rounded-full transition-colors min-h-[30px]',
+            'px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors min-h-[32px]',
             current === l.code
-              ? 'bg-[var(--role-accent,#0d5c75)] text-white shadow-sm'
-              : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
+              ? 'bg-water-700 text-white'
+              : 'text-slate-700 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-neutral-800'
           )}
           title={l.full}
         >
@@ -72,7 +72,7 @@ export const Card: React.FC<{
 }> = ({ children, className }) => (
   <div
     className={cn(
-      'rounded-3xl border border-slate-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#151517] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)]',
+      'rounded-xl border-2 border-slate-400/80 dark:border-neutral-600 bg-white dark:bg-[#1C1C1C]',
       className
     )}
   >
@@ -94,25 +94,25 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variants = {
     primary:
-      'bg-[var(--role-accent,#0d5c75)] hover:bg-[var(--role-accent-hover,#0f4c61)] text-white shadow-sm disabled:opacity-50',
+      'bg-water-700 hover:bg-water-800 text-white border border-water-800 disabled:opacity-50',
     secondary:
-      'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm disabled:opacity-50',
+      'bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-800 disabled:opacity-50',
     outline:
-      'border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#1a1a1d] text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-800 disabled:opacity-50',
+      'border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-800 disabled:opacity-50',
     danger:
-      'bg-rose-600 hover:bg-rose-700 text-white shadow-sm disabled:opacity-50',
+      'bg-rose-700 hover:bg-rose-800 text-white border border-rose-800 disabled:opacity-50',
     ghost:
-      'text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 disabled:opacity-50',
+      'text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800 disabled:opacity-50',
   };
   const sizes = {
-    sm: 'px-3.5 py-1.5 text-xs min-h-[34px]',
-    md: 'px-4 py-2 text-sm min-h-[40px]',
+    sm: 'px-3 py-1.5 text-xs min-h-[34px]',
+    md: 'px-4 py-2 text-sm min-h-[42px]',
     lg: 'px-5 py-3 text-base min-h-[48px]',
   };
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--role-accent,#0d5c75)] focus:ring-offset-1 cursor-pointer',
+        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-water-500 focus:ring-offset-1 cursor-pointer',
         variants[variant],
         sizes[size],
         className
@@ -133,19 +133,19 @@ export const Modal: React.FC<{
 }> = ({ open, onClose, title, maxWidth = 'max-w-2xl', children }) => {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm no-print">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 no-print">
       <div
         className={cn(
-          'w-full max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl',
+          'w-full max-h-[92vh] overflow-y-auto rounded-xl border-2 border-slate-300 dark:border-[#404040] bg-white dark:bg-[#1C1C1C]',
           maxWidth
         )}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-5 py-4 backdrop-blur">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b-2 border-slate-200 dark:border-[#333333] bg-white dark:bg-[#1C1C1C] px-5 py-4">
+          <h3 className="text-lg font-bold text-slate-900 dark:text-neutral-100">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-lg border border-transparent p-1.5 text-slate-500 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -169,7 +169,7 @@ export const ConfirmDialog: React.FC<{
   const { t } = useTranslation();
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">{body}</p>
+      <p className="text-sm text-slate-600 dark:text-neutral-200 mb-6">{body}</p>
       <div className="flex justify-end gap-3">
         <Button variant="outline" onClick={onClose}>
           {t('app.cancel')}
@@ -205,13 +205,13 @@ export const EmptyState: React.FC<{
 }> = ({ title, description, action }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/40 px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-neutral-700 bg-slate-50/50 dark:bg-neutral-900/40 px-6 py-12 text-center">
       <Droplets className="h-10 w-10 text-water-500 mb-3 opacity-80" />
-      <p className="text-base font-semibold text-slate-800 dark:text-slate-200">
+      <p className="text-base font-semibold text-slate-800 dark:text-neutral-100">
         {title || t('app.noData')}
       </p>
       {description && (
-        <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-neutral-300">
           {description}
         </p>
       )}
@@ -223,11 +223,11 @@ export const EmptyState: React.FC<{
 export const SourceStatusBadge: React.FC<{ status: WaterSourceStatus }> = ({ status }) => {
   const { t } = useTranslation();
   const styles: Record<WaterSourceStatus, string> = {
-    OPERATIONAL: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-    LIMITED_SERVICE: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-    NEEDS_INSPECTION: 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
-    UNDER_REPAIR: 'bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
-    OUT_OF_SERVICE: 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
+    OPERATIONAL: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    LIMITED_SERVICE: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+    NEEDS_INSPECTION: 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
+    UNDER_REPAIR: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+    OUT_OF_SERVICE: 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
   };
   return (
     <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold', styles[status])}>
@@ -240,13 +240,13 @@ export const SourceStatusBadge: React.FC<{ status: WaterSourceStatus }> = ({ sta
 export const IssueStatusBadge: React.FC<{ status: IssueStatus }> = ({ status }) => {
   const { t } = useTranslation();
   const styles: Record<IssueStatus, string> = {
-    REPORTED: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-    CONFIRMED: 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300',
-    ASSIGNED: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
-    REPAIR_IN_PROGRESS: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300',
-    RESOLVED: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-    UNABLE_TO_RESOLVE: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300',
-    REJECTED: 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-400',
+    REPORTED: 'bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+    CONFIRMED: 'bg-orange-50 text-orange-800 border border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
+    ASSIGNED: 'bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+    REPAIR_IN_PROGRESS: 'bg-sky-100 text-sky-900 border border-sky-300 dark:bg-sky-900/50 dark:text-sky-200 dark:border-sky-700',
+    RESOLVED: 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    UNABLE_TO_RESOLVE: 'bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
+    REJECTED: 'bg-neutral-100 text-neutral-700 border border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700',
   };
   return (
     <span className={cn('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold', styles[status])}>
@@ -258,7 +258,7 @@ export const IssueStatusBadge: React.FC<{ status: IssueStatus }> = ({ status }) 
 export const PriorityBadge: React.FC<{ priority: IssuePriority }> = ({ priority }) => {
   const { t } = useTranslation();
   const styles: Record<IssuePriority, string> = {
-    LOW: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+    LOW: 'bg-slate-100 text-slate-700 dark:bg-neutral-800 dark:text-neutral-200',
     MEDIUM: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
     HIGH: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
     CRITICAL: 'bg-rose-600 text-white',
@@ -274,10 +274,10 @@ export const PriorityBadge: React.FC<{ priority: IssuePriority }> = ({ priority 
 export const RepairStatusBadge: React.FC<{ status: RepairStatus }> = ({ status }) => {
   const { t } = useTranslation();
   const styles: Record<RepairStatus, string> = {
-    ASSIGNED: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
-    IN_PROGRESS: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300',
-    COMPLETED: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-    UNABLE_TO_COMPLETE: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300',
+    ASSIGNED: 'bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+    IN_PROGRESS: 'bg-sky-100 text-sky-900 border border-sky-300 dark:bg-sky-900/50 dark:text-sky-200 dark:border-sky-700',
+    COMPLETED: 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    UNABLE_TO_COMPLETE: 'bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
   };
   return (
     <span className={cn('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold', styles[status])}>

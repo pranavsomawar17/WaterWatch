@@ -4,8 +4,22 @@
 
 @layer base {
   body {
-    @apply bg-[#f4f6fa] text-slate-900 dark:bg-[#0b0b0d] dark:text-zinc-100;
+    @apply bg-[#E6EBF1] text-slate-900 dark:bg-[#0D0D0D] dark:text-neutral-100;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  input,
+  select,
+  textarea {
+    @apply focus:outline-none focus:ring-1 focus:ring-water-600 focus:border-water-600;
+  }
+
+  .dark .text-slate-500 {
+    color: #b5b5b5;
+  }
+
+  .dark .text-slate-400 {
+    color: #a3a3a3;
   }
 }
 
@@ -17,37 +31,6 @@
 .custom-water-marker {
   background: transparent;
   border: none;
-}
-
-/* Role-specific Bento accent colors (Public UI stays default ocean blue) */
-.role-themed-app[data-role="SUPER_ADMIN"] {
-  --role-accent: #4f46e5;
-  --role-accent-hover: #4338ca;
-  --role-lime: #a3e635;
-}
-
-.role-themed-app[data-role="ORG_ADMIN"] {
-  --role-accent: #2563eb;
-  --role-accent-hover: #1d4ed8;
-  --role-lime: #a3e635;
-}
-
-.role-themed-app[data-role="COMMITTEE_MEMBER"] {
-  --role-accent: #10b981;
-  --role-accent-hover: #059669;
-  --role-lime: #bef264;
-}
-
-.role-themed-app[data-role="INSPECTOR"] {
-  --role-accent: #0891b2;
-  --role-accent-hover: #0e7490;
-  --role-lime: #67e8f9;
-}
-
-.role-themed-app[data-role="REPAIR_WORKER"] {
-  --role-accent: #f97316;
-  --role-accent-hover: #ea580c;
-  --role-lime: #fdba74;
 }
 
 @media print {

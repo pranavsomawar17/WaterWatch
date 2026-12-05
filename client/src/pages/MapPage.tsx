@@ -17,7 +17,7 @@ const STATUS_COLORS: Record<WaterSourceStatus, string> = {
   OPERATIONAL: '#10b981',
   LIMITED_SERVICE: '#f59e0b',
   NEEDS_INSPECTION: '#f97316',
-  UNDER_REPAIR: '#6366f1',
+  UNDER_REPAIR: '#0284c7',
   OUT_OF_SERVICE: '#ef4444',
 };
 
@@ -123,7 +123,7 @@ export const MapPage: React.FC = () => {
       const color = STATUS_COLORS[s.status] || '#0d5c75';
       const icon = L.divIcon({
         className: 'custom-water-marker',
-        html: `<div style="width:26px;height:26px;border-radius:9999px;background:${color};border:3px solid #ffffff;box-shadow:0 2px 8px rgba(15,23,42,0.45);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;">${
+        html: `<div style="width:24px;height:24px;border-radius:9999px;background:${color};border:3px solid #ffffff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;">${
           (s.openIssueCount || 0) > 0 ? s.openIssueCount : ''
         }</div>`,
         iconSize: [26, 26],
@@ -185,7 +185,7 @@ export const MapPage: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('map.title')}
           </h1>
           <p className="text-sm text-slate-500">
@@ -215,7 +215,7 @@ export const MapPage: React.FC = () => {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs font-medium"
           >
             <option value="">{t('sources.type')}: {t('app.all')}</option>
             {SOURCE_TYPES.map((tp) => (
@@ -228,7 +228,7 @@ export const MapPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs font-medium"
           >
             <option value="">{t('sources.status')}: {t('app.all')}</option>
             {SOURCE_STATUSES.map((st) => (
@@ -241,7 +241,7 @@ export const MapPage: React.FC = () => {
           <select
             value={communityFilter}
             onChange={(e) => setCommunityFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-xs font-medium"
           >
             <option value="">{t('sources.community')}: {t('app.all')}</option>
             {communities.map((c) => (
@@ -279,7 +279,7 @@ export const MapPage: React.FC = () => {
             <div ref={mapContainerRef} className="h-[520px] w-full" />
           </Card>
           {loading && (
-            <div className="absolute inset-0 bg-white/50 dark:bg-slate-950/50 flex items-center justify-center rounded-xl">
+            <div className="absolute inset-0 bg-white/50 dark:bg-neutral-950/50 flex items-center justify-center rounded-xl">
               <LoadingState />
             </div>
           )}
@@ -293,7 +293,7 @@ export const MapPage: React.FC = () => {
             {SOURCE_STATUSES.map((st) => (
               <div key={st} className="flex items-center gap-2.5 text-xs font-medium">
                 <span
-                  className="h-3.5 w-3.5 rounded-full border border-white shadow-sm shrink-0"
+                  className="h-3.5 w-3.5 rounded-full border border-slate-300 dark:border-neutral-600 shrink-0"
                   style={{ backgroundColor: STATUS_COLORS[st] }}
                 />
                 <span>{t(`sourceStatuses.${st}`)}</span>
@@ -310,14 +310,14 @@ export const MapPage: React.FC = () => {
                 <SourceStatusBadge status={selectedSource.status} />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+                <h4 className="font-bold text-sm text-slate-900 dark:text-neutral-100">
                   {selectedSource.name}
                 </h4>
                 <p className="text-xs text-slate-500 mt-0.5">
                   {selectedSource.communityName} • {selectedSource.address}
                 </p>
               </div>
-              <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+              <div className="text-xs text-slate-600 dark:text-neutral-200 space-y-1">
                 <p>
                   {t('sources.lastInspection')}:{' '}
                   <strong>
@@ -342,7 +342,7 @@ export const MapPage: React.FC = () => {
                   href={`https://www.google.com/maps/dir/?api=1&destination=${selectedSource.latitude},${selectedSource.longitude}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-neutral-800"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   {t('map.openDirections')}

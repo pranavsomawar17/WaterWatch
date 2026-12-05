@@ -4,7 +4,7 @@ import L from 'leaflet';
 
 const pickerIcon = L.divIcon({
   className: 'custom-water-marker',
-  html: `<div style="width:24px;height:24px;border-radius:9999px;background:#0d5c75;border:3px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.4);"></div>`,
+  html: `<div style="width:22px;height:22px;border-radius:9999px;background:#0d5c75;border:3px solid #ffffff;"></div>`,
   iconSize: [24, 24],
   iconAnchor: [12, 12],
 });
@@ -34,7 +34,7 @@ export const LocationPickerMap: React.FC<{
   const lng = Number.isFinite(longitude) ? longitude : 73.998;
 
   return (
-    <div className="h-56 w-full overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700">
+    <div className="h-56 w-full overflow-hidden rounded-xl border border-slate-300 dark:border-neutral-700">
       <MapContainer
         center={[lat, lng]}
         zoom={13}

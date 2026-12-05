@@ -258,7 +258,7 @@ export const SourcesPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100">
             {t('sources.title')}
           </h1>
           <p className="text-sm text-slate-500">{t('sources.subtitle')}</p>
@@ -281,13 +281,13 @@ export const SourcesPage: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('sources.searchPlaceholder')}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 pl-9 pr-3 py-2 text-sm"
             />
           </div>
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
           >
             <option value="">
               {t('sources.type')}: {t('app.all')}
@@ -301,7 +301,7 @@ export const SourcesPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
           >
             <option value="">
               {t('sources.status')}: {t('app.all')}
@@ -315,7 +315,7 @@ export const SourcesPage: React.FC = () => {
           <select
             value={communityFilter}
             onChange={(e) => setCommunityFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
           >
             <option value="">
               {t('sources.community')}: {t('app.all')}
@@ -329,7 +329,7 @@ export const SourcesPage: React.FC = () => {
         </div>
 
         <div className="flex items-center justify-between pt-1">
-          <label className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-neutral-200 cursor-pointer">
             <input
               type="checkbox"
               checked={includeArchived}
@@ -375,7 +375,7 @@ export const SourcesPage: React.FC = () => {
                 <div>
                   <Link
                     to={`/app/sources/${src.sourceCode}`}
-                    className="text-base font-bold text-slate-900 dark:text-white hover:text-water-700"
+                    className="text-base font-bold text-slate-900 dark:text-neutral-100 hover:text-water-700"
                   >
                     {src.name}
                   </Link>
@@ -388,7 +388,7 @@ export const SourcesPage: React.FC = () => {
                   <p className="text-xs text-slate-500 mt-1 line-clamp-1">{src.address}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 p-2.5 text-xs">
+                <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-50 dark:bg-neutral-800 p-2.5 text-xs">
                   <div>
                     <span className="text-slate-400 block">{t('sources.lastInspection')}</span>
                     <span className="font-semibold">
@@ -410,7 +410,7 @@ export const SourcesPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-neutral-700 pt-3">
                 <Link
                   to={`/app/sources/${src.sourceCode}`}
                   className="text-xs font-bold text-water-700 hover:underline"
@@ -477,7 +477,7 @@ export const SourcesPage: React.FC = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
 
@@ -486,7 +486,7 @@ export const SourcesPage: React.FC = () => {
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as WaterSourceType)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {TYPES.map((tp) => (
                   <option key={tp} value={tp}>
@@ -501,7 +501,7 @@ export const SourcesPage: React.FC = () => {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as WaterSourceStatus)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 {VALID_STATUSES.map((st) => (
                   <option key={st} value={st}>
@@ -527,7 +527,7 @@ export const SourcesPage: React.FC = () => {
                     }
                   }
                 }}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               >
                 <option value="">-- {t('app.optional')} --</option>
                 {communities.map((c) => (
@@ -548,7 +548,7 @@ export const SourcesPage: React.FC = () => {
                   required={!communityId}
                   value={communityName}
                   onChange={(e) => setCommunityName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
                 />
               </div>
             )}
@@ -561,7 +561,7 @@ export const SourcesPage: React.FC = () => {
                 <select
                   value={organizationId}
                   onChange={(e) => setOrganizationId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
                 >
                   {organizations.map((o) => (
                     <option key={o.id} value={o.id}>
@@ -579,7 +579,7 @@ export const SourcesPage: React.FC = () => {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
 
@@ -592,7 +592,7 @@ export const SourcesPage: React.FC = () => {
                 required
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -623,7 +623,7 @@ export const SourcesPage: React.FC = () => {
                 required
                 value={latitude}
                 onChange={(e) => setLatitude(Number(e.target.value))}
-                className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs"
+                className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-1.5 text-xs"
                 placeholder="Latitude"
               />
               <input
@@ -632,7 +632,7 @@ export const SourcesPage: React.FC = () => {
                 required
                 value={longitude}
                 onChange={(e) => setLongitude(Number(e.target.value))}
-                className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs"
+                className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-1.5 text-xs"
                 placeholder="Longitude"
               />
             </div>
@@ -647,7 +647,7 @@ export const SourcesPage: React.FC = () => {
                 type="date"
                 value={installationDate}
                 onChange={(e) => setInstallationDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -658,7 +658,7 @@ export const SourcesPage: React.FC = () => {
                 type="date"
                 value={nextInspectionDate}
                 onChange={(e) => setNextInspectionDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -669,7 +669,7 @@ export const SourcesPage: React.FC = () => {
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-2 text-sm"
             />
           </div>
 

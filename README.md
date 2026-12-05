@@ -2,7 +2,7 @@
 
 **Track. Monitor. Report. Restore.**
 
-[![CI](https://github.com/OWNER/waterwatch/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/pranavsomawar17/WaterWatch/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Languages: EN | HI | MR](https://img.shields.io/badge/Languages-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%7C%20%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80-teal.svg)](#multilingual--rural-first-design)
 
@@ -16,7 +16,7 @@ It replaces paper logs, spreadsheets, and fragmented phone calls with a centrali
 
 - [Key Capabilities](#key-capabilities)
 - [Multilingual & Rural-First Design](#multilingual--rural-first-design)
-- [Role-Based Access & UI Themes](#role-based-access--ui-themes)
+- [Role-Based Access Control](#role-based-access-control)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Quick Start (Local Setup)](#quick-start-local-setup)
@@ -57,18 +57,18 @@ All UI labels, infrastructure types, problem categories, checklists, notificatio
 
 ---
 
-## Role-Based Access & UI Themes
+## Role-Based Access Control
 
-Every authenticated staff role has tailored permissions, organization-level data isolation, and a distinct UI color theme (while keeping the Public Resident portal in the default ocean-blue theme):
+Every authenticated role has tailored permissions and strict organization-level data isolation, while sharing a consistent flat light/dark interface:
 
-| Role | Access Scope | UI Theme |
-| :--- | :--- | :--- |
-| **Public Resident** | Account-free QR scanning, issue reporting (`/report`, `/source/:code`), issue tracking | Default Ocean Blue |
-| **Super Administrator** (`SUPER_ADMIN`) | Cross-organization management, org creation, users, backups, audit logs | Royal Indigo |
-| **Organization Administrator** (`ORG_ADMIN`) | Full management of own organization's sources, users, issues, repairs, analytics | Deep Sky Blue |
-| **Water Committee Member** (`COMMITTEE_MEMBER`) | Source registry, issue confirmation/triage, repair dispatch, inspection scheduling | Rural Emerald Green |
-| **Field Inspector** (`INSPECTOR`) | Inspections, checklists, source condition updates, issue logging | Technical Cyan Teal |
-| **Repair Worker** (`REPAIR_WORKER`) | Mobile-friendly assigned repair queue, GPS navigation, before/after photo completion | High-Visibility Amber |
+| Role | Access Scope |
+| :--- | :--- |
+| **Public Resident** | Account-free QR scanning, issue reporting (`/report`, `/source/:code`), issue tracking |
+| **Super Administrator** (`SUPER_ADMIN`) | Cross-organization management, org creation, users, backups, audit logs |
+| **Organization Administrator** (`ORG_ADMIN`) | Full management of own organization's sources, users, issues, repairs, analytics |
+| **Water Committee Member** (`COMMITTEE_MEMBER`) | Source registry, issue confirmation/triage, repair dispatch, inspection scheduling |
+| **Field Inspector** (`INSPECTOR`) | Inspections, checklists, source condition updates, issue logging |
+| **Repair Worker** (`REPAIR_WORKER`) | Mobile-friendly assigned repair queue, GPS navigation, before/after photo completion |
 
 ---
 
@@ -88,7 +88,7 @@ waterwatch/
 ├── client/                    # React + Vite + Tailwind PWA frontend
 │   ├── public/icons/          # PWA icons (192x192, 512x512)
 │   └── src/
-│       ├── components/        # AppShell (role themes), QR modals, SyncDrawer, NewIssuePopup
+│       ├── components/        # AppShell, QR modals, SyncDrawer, NewIssuePopup
 │       ├── contexts/          # AuthContext, OfflineContext
 │       ├── i18n/              # English, Hindi, Marathi translations + parity tests
 │       ├── lib/               # API client, IndexedDB cache, sync manager
@@ -119,8 +119,8 @@ By default, `.env.example` sets `USE_EMBEDDED_POSTGRES=true` on port `55432` and
 
 1. **Clone the repository and create `.env`:**
    ```bash
-   git clone https://github.com/OWNER/waterwatch.git
-   cd waterwatch
+   git clone https://github.com/pranavsomawar17/WaterWatch.git
+   cd WaterWatch
    cp .env.example .env
    ```
 

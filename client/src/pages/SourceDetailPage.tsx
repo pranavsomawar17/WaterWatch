@@ -50,7 +50,7 @@ export const SourceDetailPage: React.FC = () => {
   if (!source) {
     return (
       <Card className="p-8 text-center">
-        <p className="font-bold text-slate-800 dark:text-white">
+        <p className="font-bold text-slate-800 dark:text-neutral-100">
           {t('public.sourceNotFoundTitle')}
         </p>
         <Link to="/app/sources" className="text-sm text-water-700 hover:underline mt-2 inline-block">
@@ -66,7 +66,7 @@ export const SourceDetailPage: React.FC = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/app/sources"
-            className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-lg border border-slate-200 dark:border-neutral-700 p-2 hover:bg-slate-100 dark:hover:bg-neutral-800"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
@@ -77,7 +77,7 @@ export const SourceDetailPage: React.FC = () => {
               </span>
               <SourceStatusBadge status={source.status} />
             </div>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
+            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100 mt-1">
               {source.name}
             </h1>
           </div>
@@ -145,9 +145,9 @@ export const SourceDetailPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+          <div className="border-t border-slate-100 dark:border-neutral-700 pt-3">
             <span className="text-xs text-slate-500 block mb-1">{t('sources.description')}</span>
-            <p className="text-sm text-slate-700 dark:text-slate-300">{source.description}</p>
+            <p className="text-sm text-slate-700 dark:text-neutral-200">{source.description}</p>
             {source.notes && (
               <p className="mt-2 text-xs text-slate-500">
                 <strong>{t('sources.notes')}:</strong> {source.notes}
@@ -156,7 +156,7 @@ export const SourceDetailPage: React.FC = () => {
           </div>
 
           {source.photos && source.photos.length > 0 && (
-            <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+            <div className="border-t border-slate-100 dark:border-neutral-700 pt-3">
               <span className="text-xs text-slate-500 block mb-2">{t('sources.photos')}</span>
               <div className="flex flex-wrap gap-3">
                 {source.photos.map((p) => (
@@ -206,7 +206,7 @@ export const SourceDetailPage: React.FC = () => {
               {source.issues.map((i) => (
                 <div
                   key={i.id}
-                  className="rounded-lg border border-slate-100 dark:border-slate-800 p-3 text-xs space-y-1"
+                  className="rounded-lg border border-slate-100 dark:border-neutral-700 p-3 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold">{i.issueCode}</span>
@@ -236,13 +236,13 @@ export const SourceDetailPage: React.FC = () => {
               {source.repairAssignments.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-lg border border-slate-100 dark:border-slate-800 p-3 text-xs space-y-1"
+                  className="rounded-lg border border-slate-100 dark:border-neutral-700 p-3 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold">{r.repairCode}</span>
                     <RepairStatusBadge status={r.status} />
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300">
+                  <p className="text-slate-600 dark:text-neutral-200">
                     {r.assignedWorker?.fullName}
                   </p>
                   {r.records?.[0] && (
@@ -265,7 +265,7 @@ export const SourceDetailPage: React.FC = () => {
               {source.inspections.map((ins) => (
                 <div
                   key={ins.id}
-                  className="rounded-lg border border-slate-100 dark:border-slate-800 p-3 text-xs space-y-1"
+                  className="rounded-lg border border-slate-100 dark:border-neutral-700 p-3 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold">{ins.inspectionCode}</span>

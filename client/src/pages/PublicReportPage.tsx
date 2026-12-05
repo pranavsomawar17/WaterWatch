@@ -246,19 +246,19 @@ export const PublicReportPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-water-50 via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-water-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <div className="min-h-screen bg-[#E6EBF1] dark:bg-[#0D0D0D]">
+      {/* Flat Top Bar */}
+      <header className="sticky top-0 z-30 border-b-2 border-slate-300 dark:border-[#3A3A3A] bg-white dark:bg-[#171717]">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-3">
           <Link to="/report" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-water-700 text-white shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-water-700 text-white border border-water-800">
               <Droplets className="h-6 w-6" />
             </div>
             <div>
-              <span className="block text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+              <span className="block text-base font-extrabold text-slate-900 dark:text-neutral-100 leading-tight">
                 WaterWatch
               </span>
-              <span className="block text-[11px] text-slate-500">
+              <span className="block text-[11px] text-slate-500 dark:text-neutral-300">
                 {t('app.tagline')}
               </span>
             </div>
@@ -289,7 +289,7 @@ export const PublicReportPage: React.FC = () => {
 
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-neutral-100 hover:bg-slate-100 dark:hover:bg-neutral-800"
             >
               <Lock className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t('public.staffLoginLink')}</span>
@@ -300,12 +300,12 @@ export const PublicReportPage: React.FC = () => {
 
       <main className="mx-auto max-w-3xl px-4 py-6 space-y-6">
         {/* Hero / Lookup Card */}
-        <Card className="overflow-hidden border-water-200 dark:border-slate-800">
-          <div className="bg-gradient-to-r from-water-800 to-water-600 px-6 py-6 text-white">
+        <Card className="overflow-hidden">
+          <div className="bg-water-700 border-b border-water-800 px-6 py-5 text-white">
             <h1 className="text-xl sm:text-2xl font-extrabold">
               {t('public.heroTitle')}
             </h1>
-            <p className="mt-1.5 text-sm text-water-100">{t('public.heroSubtitle')}</p>
+            <p className="mt-1.5 text-sm text-water-50">{t('public.heroSubtitle')}</p>
           </div>
 
           <div className="p-5 space-y-4">
@@ -317,7 +317,7 @@ export const PublicReportPage: React.FC = () => {
                   value={lookupCode}
                   onChange={(e) => setLookupCode(e.target.value)}
                   placeholder={t('public.enterSourceCode')}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 pl-11 pr-4 py-3 text-base font-medium uppercase focus:border-water-600 focus:outline-none focus:ring-2 focus:ring-water-500/20"
+                  className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 pl-11 pr-4 py-3 text-base font-medium uppercase focus:border-water-600 focus:outline-none focus:ring-2 focus:ring-water-500/20"
                 />
               </div>
               <Button type="submit" size="lg">
@@ -379,10 +379,10 @@ export const PublicReportPage: React.FC = () => {
                     </span>
                     <SourceStatusBadge status={source.status} />
                   </div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-neutral-100">
                     {source.name}
                   </h2>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-neutral-300">
                     <span className="inline-flex items-center gap-1 font-medium">
                       <SourceTypeIcon type={source.type} className="h-4 w-4 text-water-700" />
                       {t(`sourceTypes.${source.type}`)}
@@ -397,13 +397,13 @@ export const PublicReportPage: React.FC = () => {
                 <div className="flex gap-4 text-right text-xs">
                   <div>
                     <span className="block text-slate-500">{t('public.openIssuesLabel')}</span>
-                    <span className="text-base font-bold text-slate-900 dark:text-white">
+                    <span className="text-base font-bold text-slate-900 dark:text-neutral-100">
                       {source.openIssueCount ?? 0}
                     </span>
                   </div>
                   <div>
                     <span className="block text-slate-500">{t('public.lastInspectedLabel')}</span>
-                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-neutral-100">
                       {source.lastInspectionDate
                         ? new Date(source.lastInspectionDate).toLocaleDateString()
                         : t('public.neverInspected')}
@@ -412,7 +412,7 @@ export const PublicReportPage: React.FC = () => {
                 </div>
               </div>
               {source.description && (
-                <p className="text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                <p className="text-sm text-slate-600 dark:text-neutral-200 border-t border-slate-100 dark:border-neutral-700 pt-3">
                   {source.description}
                 </p>
               )}
@@ -438,7 +438,7 @@ export const PublicReportPage: React.FC = () => {
                     <p className="text-sm text-emerald-800 dark:text-emerald-300">
                       {t('public.confirmationSubtitle')}
                     </p>
-                    <div className="inline-block rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 px-5 py-3 shadow-sm">
+                    <div className="inline-block rounded-xl bg-white dark:bg-neutral-900 border border-emerald-300 dark:border-emerald-700 px-5 py-3">
                       <span className="block text-xs text-slate-500">
                         {t('public.yourIssueId')}
                       </span>
@@ -458,7 +458,7 @@ export const PublicReportPage: React.FC = () => {
               <Card className="p-5 sm:p-6">
                 <form onSubmit={handleSubmitReport} className="space-y-5">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-neutral-100 mb-3">
                       {t('public.selectProblemTitle')} *
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -469,10 +469,10 @@ export const PublicReportPage: React.FC = () => {
                             key={cat}
                             type="button"
                             onClick={() => setCategory(cat)}
-                            className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 p-4 text-center transition-all min-h-[96px] ${
+                            className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 p-4 text-center transition-colors min-h-[96px] ${
                               selected
-                                ? 'border-water-700 bg-water-50 dark:bg-water-950/60 text-water-900 dark:text-water-100 shadow-sm'
-                                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-water-400'
+                                ? 'border-water-600 bg-water-50 dark:bg-neutral-800 text-water-900 dark:text-sky-300'
+                                : 'border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-200 hover:border-water-400'
                             }`}
                           >
                             <IssueCategoryIcon
@@ -503,7 +503,7 @@ export const PublicReportPage: React.FC = () => {
                   />
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-neutral-100 mb-1.5">
                       {t('public.descriptionLabel')}
                     </label>
                     <textarea
@@ -511,16 +511,16 @@ export const PublicReportPage: React.FC = () => {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder={t('public.descriptionPlaceholder')}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:border-water-600 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-2.5 text-sm focus:border-water-600 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                    <label className="block text-sm font-semibold text-slate-700 dark:text-neutral-100 mb-1">
                       {t('public.photoLabel')}
                     </label>
                     <p className="text-xs text-slate-500 mb-2">{t('public.photoHint')}</p>
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-water-400 bg-water-50/50 dark:bg-slate-800 px-4 py-3 text-sm font-semibold text-water-800 dark:text-water-300 hover:bg-water-50">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-water-400 bg-water-50/50 dark:bg-neutral-800 px-4 py-3 text-sm font-semibold text-water-800 dark:text-water-300 hover:bg-water-50">
                       <Camera className="h-5 w-5" />
                       <span>
                         {photos.length > 0
@@ -540,7 +540,7 @@ export const PublicReportPage: React.FC = () => {
                     </label>
                   </div>
 
-                  <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+                  <div className="border-t border-slate-200 dark:border-neutral-700 pt-4 space-y-3">
                     <p className="text-xs font-semibold text-slate-500">
                       {t('public.contactSection')}
                     </p>
@@ -550,14 +550,14 @@ export const PublicReportPage: React.FC = () => {
                         value={reporterName}
                         onChange={(e) => setReporterName(e.target.value)}
                         placeholder={t('public.reporterName')}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-2.5 text-sm"
                       />
                       <input
                         type="tel"
                         value={reporterContact}
                         onChange={(e) => setReporterContact(e.target.value)}
                         placeholder={t('public.reporterPhone')}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm"
+                        className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-2.5 text-sm"
                       />
                     </div>
                   </div>
@@ -585,7 +585,7 @@ export const PublicReportPage: React.FC = () => {
 
         {/* Issue Status Tracker */}
         <Card className="p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
+          <h3 className="text-sm font-bold text-slate-800 dark:text-neutral-100">
             {t('public.trackIssueTitle')}
           </h3>
           <form onSubmit={handleTrackIssue} className="flex gap-2">
@@ -594,7 +594,7 @@ export const PublicReportPage: React.FC = () => {
               value={trackCode}
               onChange={(e) => setTrackCode(e.target.value)}
               placeholder={t('public.enterIssueCode')}
-              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm uppercase"
+              className="flex-1 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-2 text-sm uppercase"
             />
             <Button type="submit" variant="outline">
               {t('public.checkStatus')}
@@ -602,7 +602,7 @@ export const PublicReportPage: React.FC = () => {
           </form>
           {trackError && <p className="text-xs text-rose-600">{trackError}</p>}
           {trackedIssue && (
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-xl bg-slate-50 dark:bg-neutral-800 p-3.5 border border-slate-200 dark:border-neutral-700 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-bold">
                   {trackedIssue.issueCode} — {trackedIssue.waterSource.name} (

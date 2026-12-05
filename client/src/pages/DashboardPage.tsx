@@ -1,11 +1,24 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  ArrowUpRight,
+  CalendarClock,
+  CheckCircle2,
+  ClipboardCheck,
+  Droplets,
+  MapPin,
+  Wrench,
+} from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import {
   Card,
+  IssueStatusBadge,
   LoadingState,
+  PriorityBadge,
+  RepairStatusBadge,
 } from '../components/ui/Primitives';
 import { IssuePriority, IssueStatus, RepairStatus } from '../types';
 
@@ -86,462 +99,442 @@ export const DashboardPage: React.FC = () => {
     };
   }, []);
 
-  const unifiedActions = useMemo(() => {
-    if (!data) return [];
-    const items: Array<{
-      id: string;
-      dotColor: string;
-      title: string;
-      subtitle: string;
-      date: string;
-      to: string;
-    }> = [];
-
-    for (const iss of data.activityFeed.recentIssues) {
-      items.push({
-        id: `iss-${iss.id}`,
-        dotColor:
-          iss.priority === 'CRITICAL'
-            ? 'bg-rose-500'
-            : iss.status === 'RESOLVED'
-              ? 'bg-lime-400'
-              : 'bg-orange-400',
-        title: `${iss.issueCode} • ${t(`issueCategories.${iss.category}`)}`,
-        subtitle: `${iss.waterSource.name} (${t(`issueStatuses.${iss.status}`)})`,
-        date: iss.reportedAt,
-        to: `/app/issues?issueId=${iss.id}`,
-      });
-    }
-
-    for (const rep of data.activityFeed.recentRepairs) {
-      items.push({
-        id: `rep-${rep.id}`,
-        dotColor: rep.status === 'COMPLETED' ? 'bg-lime-400' : 'bg-blue-500',
-        title: `${rep.repairCode} • ${t(`repairStatuses.${rep.status}`)}`,
-        subtitle: `${rep.waterSource.name} — ${rep.assignedWorker.fullName}`,
-        date: rep.updatedAt,
-        to: '/app/repairs',
-      });
-    }
-
-    for (const ins of data.activityFeed.recentInspections) {
-      items.push({
-        id: `ins-${ins.id}`,
-        dotColor: ins.status === 'COMPLETED' ? 'bg-emerald-500' : 'bg-sky-400',
-        title: `${ins.inspectionCode} • ${t(`inspectionStatuses.${ins.status}`)}`,
-        subtitle: ins.waterSource.name,
-        date: ins.scheduledDate,
-        to: '/app/inspections',
-      });
-    }
-
-    return items
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 7);
-  }, [data, t]);
-
   if (loading) return <LoadingState />;
   if (!data) return null;
 
-  const { metrics, geographicSummary } = data;
+  const { metrics, geographicSummary, activityFeed } = data;
   const lang = i18n.language.slice(0, 2);
 
-  const total = Math.max(1, metrics.totalWaterSources);
-  const workingPct = Math.round((metrics.operationalSources / total) * 100);
-  const attentionCount = metrics.limitedServiceSources + metrics.needsInspectionSources;
-  const downCount = metrics.underRepairSources + metrics.outOfServiceSources;
+  const operationalPct =
+    metrics.totalWaterSources > 0
+      ? Math.round((metrics.operationalSources / metrics.totalWaterSources) * 100)
+      : 0;
 
-  const repairTotal = Math.max(1, metrics.pendingRepairs + metrics.completedRepairs);
-  const pendingBarH = Math.max(24, Math.round((metrics.pendingRepairs / repairTotal) * 76));
-  const doneBarH = Math.max(24, Math.round((metrics.completedRepairs / repairTotal) * 76));
-
-  const inspectionMax = Math.max(
-    1,
-    metrics.upcomingInspections + metrics.overdueInspections + metrics.needsInspectionSources
-  );
-
-  // Build simple 20-dot visual matrix for Open vs Critical issues
-  const issueDots = Array.from({ length: 20 }, (_, i) => {
-    if (i < metrics.criticalIssues) return 'bg-rose-500';
-    if (i < metrics.openIssues) return 'bg-orange-400';
-    return 'bg-slate-200 dark:bg-zinc-800';
-  });
-
-  const filterChips = [
-    { label: t('dashboard.totalSources'), count: metrics.totalWaterSources, to: '/app/sources', active: true },
-    { label: t('dashboard.operational'), count: metrics.operationalSources, to: '/app/sources?status=OPERATIONAL' },
-    { label: t('dashboard.openIssues'), count: metrics.openIssues, to: '/app/issues' },
-    { label: t('dashboard.pendingRepairs'), count: metrics.pendingRepairs, to: '/app/repairs' },
-    { label: t('dashboard.overdueInspections'), count: metrics.overdueInspections, to: '/app/inspections' },
+  const secondaryStats = [
+    {
+      label: t('dashboard.limitedService'),
+      value: metrics.limitedServiceSources,
+      icon: AlertCircle,
+      accent: 'text-amber-700 dark:text-amber-300',
+      to: '/app/sources?status=LIMITED_SERVICE',
+    },
+    {
+      label: t('dashboard.needsInspection'),
+      value: metrics.needsInspectionSources,
+      icon: ClipboardCheck,
+      accent: 'text-amber-700 dark:text-amber-300',
+      to: '/app/sources?status=NEEDS_INSPECTION',
+    },
+    {
+      label: t('dashboard.underRepair'),
+      value: metrics.underRepairSources,
+      icon: Wrench,
+      accent: 'text-sky-700 dark:text-sky-300',
+      to: '/app/sources?status=UNDER_REPAIR',
+    },
+    {
+      label: t('dashboard.outOfService'),
+      value: metrics.outOfServiceSources,
+      icon: AlertTriangle,
+      accent: 'text-rose-700 dark:text-rose-300',
+      to: '/app/sources?status=OUT_OF_SERVICE',
+    },
+    {
+      label: t('dashboard.criticalIssues'),
+      value: metrics.criticalIssues,
+      icon: AlertTriangle,
+      accent: 'text-rose-700 dark:text-rose-300',
+      to: '/app/issues?priority=CRITICAL',
+    },
+    {
+      label: t('dashboard.completedRepairs'),
+      value: metrics.completedRepairs,
+      icon: CheckCircle2,
+      accent: 'text-emerald-700 dark:text-emerald-300',
+      to: '/app/repairs',
+    },
+    {
+      label: t('dashboard.upcomingInspections'),
+      value: metrics.upcomingInspections,
+      icon: CalendarClock,
+      accent: 'text-sky-700 dark:text-sky-300',
+      to: '/app/inspections',
+    },
+    {
+      label: t('dashboard.overdueInspections'),
+      value: metrics.overdueInspections,
+      icon: AlertTriangle,
+      accent: 'text-amber-700 dark:text-amber-300',
+      to: '/app/inspections',
+    },
   ];
 
   return (
-    <div className="space-y-5">
-      {/* Minimal Header + Pill Count Chips */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            {t('dashboard.title')}
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-            {t('dashboard.subtitle')}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {filterChips.map((chip) => (
-            <Link
-              key={chip.label}
-              to={chip.to}
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all hover:scale-[1.02] ${
-                chip.active
-                  ? 'border-slate-900 bg-white text-slate-900 dark:border-zinc-500 dark:bg-[#1a1a1e] dark:text-white shadow-xs'
-                  : 'border-slate-200/90 bg-white/80 text-slate-600 dark:border-zinc-800 dark:bg-[#151517] dark:text-zinc-300'
-              }`}
-            >
-              <span>{chip.label}</span>
-              <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 text-[11px] font-bold">
-                {chip.count}
-              </span>
-            </Link>
-          ))}
-        </div>
+    <div className="space-y-6">
+      <div className="border-b-[3px] border-slate-400/80 dark:border-neutral-600 pb-4">
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-neutral-100 tracking-tight">
+          {t('dashboard.title')}
+        </h1>
+        <p className="text-sm text-slate-600 dark:text-neutral-300 mt-0.5">
+          {t('dashboard.subtitle')}
+        </p>
       </div>
 
-      {/* Row 1: 4 Minimal Visual Bento Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {/* Card 1: Dark Contrast Health Card (like reference Image 2 dark highlight) */}
-        <Link to="/app/sources" className="group block">
-          <div className="h-full rounded-3xl bg-[#131417] dark:bg-[#18191d] border border-zinc-800 p-5 text-white flex flex-col justify-between transition-transform group-hover:-translate-y-0.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-zinc-400">
-                {t('dashboard.operational')}
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-zinc-500 group-hover:text-lime-400 transition-colors" />
+      {/* Primary 4 Hero KPIs — 4-column layout even on mobile */}
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-4">
+        <Link to="/app/sources" className="block group min-w-0">
+          <Card className="h-full overflow-hidden hover:border-slate-700 dark:hover:border-neutral-200 transition-colors">
+            <div className="p-2 sm:p-4 flex items-start justify-between gap-1 border-b-2 border-slate-300 dark:border-neutral-700">
+              <div className="min-w-0">
+                <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-neutral-300 leading-tight break-words">
+                  {t('dashboard.totalSources')}
+                </p>
+                <p className="mt-1 sm:mt-1.5 text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-neutral-100">
+                  {metrics.totalWaterSources}
+                </p>
+              </div>
+              <div className="hidden sm:flex rounded-lg border-2 border-slate-200 dark:border-[#3D3D3D] bg-slate-100 dark:bg-[#262626] p-2 text-water-700 dark:text-sky-400">
+                <Droplets className="h-5 w-5" />
+              </div>
             </div>
-
-            <div className="my-4">
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold tracking-tight tabular-nums">
-                  {workingPct}%
-                </span>
-                <span className="text-xs font-semibold text-lime-400">
-                  {metrics.operationalSources}/{metrics.totalWaterSources}
+            <div className="px-2 py-1.5 sm:px-4 sm:py-3 bg-slate-100/80 dark:bg-[#262626]">
+              <div className="flex items-center justify-between text-[9px] sm:text-xs text-slate-700 dark:text-neutral-300 mb-1 sm:mb-1.5 gap-1">
+                <span className="truncate">{t('dashboard.operational')}</span>
+                <span className="font-bold text-slate-900 dark:text-neutral-100 shrink-0">
+                  {operationalPct}%
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-1">
-                {t('dashboard.totalSources')}
-              </p>
-            </div>
-
-            {/* Clean Stacked Pill Bar */}
-            <div className="space-y-2">
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-zinc-800 gap-0.5 p-0.5">
-                {metrics.operationalSources > 0 && (
-                  <div
-                    className="rounded-full bg-lime-400"
-                    style={{ width: `${(metrics.operationalSources / total) * 100}%` }}
-                  />
-                )}
-                {attentionCount > 0 && (
-                  <div
-                    className="rounded-full bg-orange-400"
-                    style={{ width: `${(attentionCount / total) * 100}%` }}
-                  />
-                )}
-                {downCount > 0 && (
-                  <div
-                    className="rounded-full bg-rose-500"
-                    style={{ width: `${(downCount / total) * 100}%` }}
-                  />
-                )}
+              <div className="h-1.5 sm:h-2 w-full rounded-full bg-slate-200 dark:bg-[#3A3A3A] overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500"
+                  style={{ width: `${operationalPct}%` }}
+                />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                <span className="flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-lime-400" />
+            </div>
+          </Card>
+        </Link>
+
+        <Link to="/app/sources?status=OPERATIONAL" className="block group min-w-0">
+          <Card className="h-full overflow-hidden hover:border-slate-700 dark:hover:border-neutral-200 transition-colors">
+            <div className="p-2 sm:p-4 flex items-start justify-between gap-1 border-b-2 border-slate-300 dark:border-neutral-700">
+              <div className="min-w-0">
+                <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-neutral-300 leading-tight break-words">
+                  {t('dashboard.operational')}
+                </p>
+                <p className="mt-1 sm:mt-1.5 text-lg sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">
                   {metrics.operationalSources}
-                </span>
-                <span className="flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-orange-400" />
-                  {attentionCount}
-                </span>
-                <span className="flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-rose-500" />
-                  {downCount}
-                </span>
+                </p>
+              </div>
+              <div className="hidden sm:flex rounded-lg border-2 border-emerald-200 dark:border-[#3D3D3D] bg-emerald-50 dark:bg-[#262626] p-2 text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="h-5 w-5" />
               </div>
             </div>
-          </div>
-        </Link>
-
-        {/* Card 2: Open Issues + Dot Matrix */}
-        <Link to="/app/issues" className="group block">
-          <Card className="h-full p-5 flex flex-col justify-between transition-transform group-hover:-translate-y-0.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
-                {t('dashboard.openIssues')}
-              </span>
-              {metrics.criticalIssues > 0 ? (
-                <span className="rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-2.5 py-0.5 text-[11px] font-bold">
-                  {metrics.criticalIssues} {t('issuePriorities.CRITICAL')}
+            <div className="px-2 py-1.5 sm:px-4 sm:py-3 bg-slate-100/80 dark:bg-[#262626] text-[9px] sm:text-xs text-slate-700 dark:text-neutral-300 flex items-center justify-between gap-1">
+              <span className="truncate">
+                {metrics.operationalSources}/{metrics.totalWaterSources}
+                <span className="hidden sm:inline">
+                  {' '}
+                  {t('dashboard.sourcesCount').toLowerCase()}
                 </span>
-              ) : (
-                <ArrowUpRight className="h-4 w-4 text-slate-400" />
-              )}
-            </div>
-
-            <div className="my-3 flex items-baseline gap-2">
-              <span className="text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
-                {metrics.openIssues}
               </span>
-              <span className="text-xs text-slate-500">
-                {t('dashboard.criticalIssues')}: {metrics.criticalIssues}
-              </span>
-            </div>
-
-            {/* Clean Visual Block Grid (inspired by Image 2 Weekly Clicks matrix) */}
-            <div className="grid grid-cols-10 gap-1.5 pt-1">
-              {issueDots.map((color, idx) => (
-                <span key={idx} className={`h-3 rounded-sm ${color}`} />
-              ))}
+              <ArrowUpRight className="hidden sm:block h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             </div>
           </Card>
         </Link>
 
-        {/* Card 3: Repairs Overview (inspired by Image 3 week/month/year pill bars) */}
-        <Link to="/app/repairs" className="group block">
-          <Card className="h-full p-5 flex flex-col justify-between transition-transform group-hover:-translate-y-0.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
-                {t('nav.repairs')}
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-slate-400" />
+        <Link to="/app/issues" className="block group min-w-0">
+          <Card className="h-full overflow-hidden hover:border-slate-700 dark:hover:border-neutral-200 transition-colors">
+            <div className="p-2 sm:p-4 flex items-start justify-between gap-1 border-b-2 border-slate-300 dark:border-neutral-700">
+              <div className="min-w-0">
+                <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-neutral-300 leading-tight break-words">
+                  {t('dashboard.openIssues')}
+                </p>
+                <p className="mt-1 sm:mt-1.5 text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-neutral-100">
+                  {metrics.openIssues}
+                </p>
+              </div>
+              <div className="hidden sm:flex rounded-lg border-2 border-amber-200 dark:border-[#3D3D3D] bg-amber-50 dark:bg-[#262626] p-2 text-amber-700 dark:text-amber-400">
+                <AlertCircle className="h-5 w-5" />
+              </div>
             </div>
-
-            <div className="my-2 flex items-baseline gap-2">
-              <span className="text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
-                {metrics.pendingRepairs}
+            <div className="px-2 py-1.5 sm:px-4 sm:py-3 bg-slate-100/80 dark:bg-[#262626] flex items-center justify-between text-[9px] sm:text-xs gap-1">
+              <span
+                className={`inline-flex items-center gap-1 rounded-md border px-1.5 sm:px-2 py-0.5 font-semibold truncate ${
+                  metrics.criticalIssues > 0
+                    ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-[#171717] dark:text-rose-400 dark:border-rose-700'
+                    : 'bg-white text-slate-600 border-slate-200 dark:bg-[#171717] dark:text-neutral-300 dark:border-[#3A3A3A]'
+                }`}
+              >
+                <AlertTriangle className="hidden sm:block h-3 w-3 shrink-0" />
+                <span className="truncate">
+                  {t('dashboard.criticalIssues')}: {metrics.criticalIssues}
+                </span>
               </span>
-              <span className="text-xs font-semibold text-emerald-600">
-                + {metrics.completedRepairs} {t('repairStatuses.COMPLETED')}
-              </span>
+              <ArrowUpRight className="hidden sm:block h-3.5 w-3.5 text-slate-500 dark:text-neutral-300 shrink-0" />
             </div>
+          </Card>
+        </Link>
 
-            <div className="flex items-end gap-2.5 h-20 pt-2">
-              <div className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className="w-full rounded-xl bg-orange-400 transition-all"
-                  style={{ height: `${pendingBarH}px` }}
-                />
-                <span className="text-[10px] font-semibold text-slate-500 truncate max-w-full">
+        <Link to="/app/repairs" className="block group min-w-0">
+          <Card className="h-full overflow-hidden hover:border-slate-700 dark:hover:border-neutral-200 transition-colors">
+            <div className="p-2 sm:p-4 flex items-start justify-between gap-1 border-b-2 border-slate-300 dark:border-neutral-700">
+              <div className="min-w-0">
+                <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-neutral-300 leading-tight break-words">
                   {t('dashboard.pendingRepairs')}
-                </span>
+                </p>
+                <p className="mt-1 sm:mt-1.5 text-lg sm:text-3xl font-extrabold text-slate-900 dark:text-neutral-100">
+                  {metrics.pendingRepairs}
+                </p>
               </div>
-              <div className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className="w-full rounded-xl bg-lime-400 transition-all"
-                  style={{ height: `${doneBarH}px` }}
-                />
-                <span className="text-[10px] font-semibold text-slate-500 truncate max-w-full">
-                  {t('dashboard.completedRepairs')}
-                </span>
-              </div>
-              <div className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className="w-full rounded-xl bg-blue-500 transition-all"
-                  style={{
-                    height: `${Math.max(
-                      20,
-                      Math.round((metrics.underRepairSources / total) * 76)
-                    )}px`,
-                  }}
-                />
-                <span className="text-[10px] font-semibold text-slate-500 truncate max-w-full">
-                  {t('dashboard.underRepair')}
-                </span>
+              <div className="hidden sm:flex rounded-lg border-2 border-sky-200 dark:border-[#3D3D3D] bg-sky-50 dark:bg-[#262626] p-2 text-sky-700 dark:text-sky-400">
+                <Wrench className="h-5 w-5" />
               </div>
             </div>
-          </Card>
-        </Link>
-
-        {/* Card 4: Inspections Overview */}
-        <Link to="/app/inspections" className="group block">
-          <Card className="h-full p-5 flex flex-col justify-between transition-transform group-hover:-translate-y-0.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
-                {t('nav.inspections')}
+            <div className="px-2 py-1.5 sm:px-4 sm:py-3 bg-slate-100/80 dark:bg-[#262626] flex items-center justify-between text-[9px] sm:text-xs gap-1">
+              <span
+                className={`inline-flex items-center gap-1 rounded-md border px-1.5 sm:px-2 py-0.5 font-semibold truncate ${
+                  metrics.overdueInspections > 0
+                    ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-[#171717] dark:text-amber-300 dark:border-amber-700'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-[#171717] dark:text-emerald-400 dark:border-[#3A3A3A]'
+                }`}
+              >
+                <span className="truncate">
+                  {t('dashboard.overdueInspections')}: {metrics.overdueInspections}
+                </span>
               </span>
-              {metrics.overdueInspections > 0 ? (
-                <span className="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-2.5 py-0.5 text-[11px] font-bold">
-                  {metrics.overdueInspections} {t('inspections.overdueBadge')}
-                </span>
-              ) : (
-                <ArrowUpRight className="h-4 w-4 text-slate-400" />
-              )}
-            </div>
-
-            <div className="my-2 flex items-baseline gap-2">
-              <span className="text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
-                {metrics.upcomingInspections}
-              </span>
-              <span className="text-xs text-slate-500">
-                {t('dashboard.upcomingInspections')}
-              </span>
-            </div>
-
-            {/* Clean Capsule Indicators */}
-            <div className="space-y-2 pt-1">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="w-20 text-[11px] text-slate-500 truncate">
-                  {t('dashboard.upcomingInspections')}
-                </span>
-                <div className="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-blue-500"
-                    style={{
-                      width: `${Math.round(
-                        (metrics.upcomingInspections / inspectionMax) * 100
-                      )}%`,
-                    }}
-                  />
-                </div>
-                <span className="w-5 text-right font-bold tabular-nums">
-                  {metrics.upcomingInspections}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-xs">
-                <span className="w-20 text-[11px] text-slate-500 truncate">
-                  {t('dashboard.overdueInspections')}
-                </span>
-                <div className="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-rose-500"
-                    style={{
-                      width: `${Math.round(
-                        (metrics.overdueInspections / inspectionMax) * 100
-                      )}%`,
-                    }}
-                  />
-                </div>
-                <span className="w-5 text-right font-bold tabular-nums">
-                  {metrics.overdueInspections}
-                </span>
-              </div>
+              <ArrowUpRight className="hidden sm:block h-3.5 w-3.5 text-slate-500 dark:text-neutral-300 shrink-0" />
             </div>
           </Card>
         </Link>
       </div>
 
-      {/* Row 2: Simple Village Status Timeline + Plain-Language Last Actions */}
-      <div className="grid lg:grid-cols-12 gap-4">
-        {/* Village Summary Pill Bars (7 cols) */}
-        <Card className="p-5 lg:col-span-7 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-slate-400" />
-              {t('dashboard.villageSummary')}
-            </h2>
-            <Link
-              to="/app/map"
-              className="rounded-full border border-slate-200 dark:border-zinc-700 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800"
-            >
-              {t('nav.map')} →
+      {/* Compact Bordered Status Grid — 4 columns on mobile, 8 on desktop */}
+      <div className="grid grid-cols-4 lg:grid-cols-8 gap-1.5 sm:gap-2.5">
+        {secondaryStats.map((s) => {
+          const Icon = s.icon;
+          return (
+            <Link key={s.label} to={s.to} className="min-w-0">
+              <div className="rounded-xl border-2 border-slate-400/80 dark:border-neutral-600 bg-white dark:bg-[#1C1C1C] hover:border-slate-700 dark:hover:border-neutral-200 p-2 sm:px-3 sm:py-2.5 transition-colors h-full flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-1 border-b-2 border-slate-200 dark:border-neutral-700 pb-1 sm:pb-1.5">
+                  <span className="text-[9px] sm:text-[11px] font-semibold leading-tight text-slate-600 dark:text-neutral-300 break-words">
+                    {s.label}
+                  </span>
+                  <Icon className={`hidden sm:block h-3.5 w-3.5 shrink-0 ${s.accent}`} />
+                </div>
+                <p className="mt-1.5 sm:mt-2 text-base sm:text-xl font-extrabold text-slate-900 dark:text-neutral-100">
+                  {s.value}
+                </p>
+              </div>
             </Link>
-          </div>
+          );
+        })}
+      </div>
 
-          <div className="space-y-3">
-            {geographicSummary.map((c) => {
-              const label =
-                lang === 'hi' && c.nameHi
-                  ? c.nameHi
-                  : lang === 'mr' && c.nameMr
-                    ? c.nameMr
-                    : c.name;
-              const pct =
-                c.totalSources > 0
-                  ? Math.round((c.operationalSources / c.totalSources) * 100)
-                  : 0;
-              return (
-                <div
-                  key={c.id}
-                  className="flex flex-wrap sm:flex-nowrap items-center gap-3 rounded-2xl bg-slate-50/90 dark:bg-[#1a1a1e] px-4 py-3"
-                >
-                  <div className="w-36 shrink-0">
-                    <p className="font-bold text-sm text-slate-900 dark:text-white truncate">
+      {/* Geographic Summary */}
+      <Card className="overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b-2 border-slate-300 dark:border-neutral-600 bg-slate-100/80 dark:bg-[#262626]">
+          <h2 className="text-base font-bold text-slate-900 dark:text-neutral-100 flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-water-700 dark:text-sky-400" />
+            {t('dashboard.villageSummary')}
+          </h2>
+          <Link
+            to="/app/map"
+            className="text-xs font-semibold text-water-700 hover:underline dark:text-sky-400"
+          >
+            {t('nav.map')} →
+          </Link>
+        </div>
+
+        <div className="p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {geographicSummary.map((c) => {
+            const label =
+              lang === 'hi' && c.nameHi
+                ? c.nameHi
+                : lang === 'mr' && c.nameMr
+                  ? c.nameMr
+                  : c.name;
+            const pct =
+              c.totalSources > 0
+                ? Math.round((c.operationalSources / c.totalSources) * 100)
+                : 0;
+            const barColor =
+              pct >= 75
+                ? 'bg-emerald-600 dark:bg-emerald-500'
+                : pct >= 40
+                  ? 'bg-amber-500'
+                  : 'bg-rose-600 dark:bg-rose-500';
+            const badgeTone =
+              pct >= 75
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-[#171717] dark:text-emerald-400 dark:border-emerald-700'
+                : pct >= 40
+                  ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-[#171717] dark:text-amber-300 dark:border-amber-700'
+                  : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-[#171717] dark:text-rose-400 dark:border-rose-700';
+
+            return (
+              <div
+                key={c.id}
+                className="rounded-xl border-2 border-slate-300 dark:border-neutral-600 bg-slate-100/70 dark:bg-[#262626] overflow-hidden"
+              >
+                <div className="p-3.5 flex items-start justify-between gap-2 border-b-2 border-slate-300/80 dark:border-neutral-700">
+                  <div>
+                    <p className="font-bold text-sm text-slate-900 dark:text-neutral-100">
                       {label}
                     </p>
-                    <p className="text-[11px] text-slate-500 truncate">
+                    <p className="text-xs text-slate-500 dark:text-neutral-300">
                       {[c.block, c.district].filter(Boolean).join(', ')}
                     </p>
                   </div>
+                  <span
+                    className={`rounded-md border px-2 py-0.5 text-xs font-bold ${badgeTone}`}
+                  >
+                    {pct}%
+                  </span>
+                </div>
 
-                  {/* Pill Progress Track */}
-                  <div className="flex-1 min-w-[140px]">
-                    <div className="h-6 w-full rounded-full bg-slate-200/80 dark:bg-zinc-800 p-0.5 flex items-center">
-                      <div
-                        className="h-full rounded-full bg-lime-400 flex items-center justify-end pr-2 text-[11px] font-extrabold text-slate-900 transition-all"
-                        style={{ width: `${Math.max(pct, 18)}%` }}
-                      >
-                        {c.operationalSources}/{c.totalSources}
-                      </div>
-                    </div>
+                <div className="px-3.5 py-3 space-y-2.5">
+                  <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-neutral-700 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${barColor}`}
+                      style={{ width: `${pct}%` }}
+                    />
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    {c.openIssues > 0 ? (
-                      <span className="rounded-full bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 px-2.5 py-1 text-[11px] font-bold">
-                        {c.openIssues} {t('dashboard.openIssuesCount')}
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 px-2.5 py-1 text-[11px] font-bold">
-                        {pct}% OK
-                      </span>
-                    )}
+                  <div className="flex items-center justify-between text-xs text-slate-600 dark:text-neutral-300">
+                    <span>
+                      {t('dashboard.sourcesCount')}:{' '}
+                      <strong className="text-slate-900 dark:text-neutral-100">
+                        {c.totalSources}
+                      </strong>
+                    </span>
+                    <span>
+                      {t('dashboard.operationalCount')}:{' '}
+                      <strong className="text-emerald-700 dark:text-emerald-400">
+                        {c.operationalSources}
+                      </strong>
+                    </span>
+                    <span>
+                      {t('dashboard.openIssuesCount')}:{' '}
+                      <strong
+                        className={
+                          c.openIssues > 0
+                            ? 'text-rose-700 dark:text-rose-400'
+                            : 'text-slate-700 dark:text-neutral-200'
+                        }
+                      >
+                        {c.openIssues}
+                      </strong>
+                    </span>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+
+      {/* Activity Feeds with Crisp 2px Darker Internal Borders */}
+      <div className="grid lg:grid-cols-3 gap-4">
+        <Card className="overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3.5 border-b-2 border-slate-300 dark:border-neutral-600 bg-slate-100/80 dark:bg-[#262626]">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-neutral-100">
+              {t('dashboard.recentIssues')}
+            </h3>
+            <Link
+              to="/app/issues"
+              className="text-xs font-semibold text-water-700 hover:underline dark:text-sky-400"
+            >
+              {t('app.all')} →
+            </Link>
+          </div>
+          <div className="divide-y-2 divide-slate-300/80 dark:divide-neutral-700">
+            {activityFeed.recentIssues.map((iss) => (
+              <Link
+                key={iss.id}
+                to={`/app/issues?issueId=${encodeURIComponent(iss.id)}`}
+                className="block p-3.5 text-xs space-y-1.5 hover:bg-slate-100/70 dark:hover:bg-[#262626] transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-water-700 dark:text-sky-400">
+                    {iss.issueCode}
+                  </span>
+                  <PriorityBadge priority={iss.priority} />
+                </div>
+                <p className="font-semibold text-slate-800 dark:text-neutral-100">
+                  {iss.waterSource.name} ({iss.waterSource.sourceCode})
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500 dark:text-neutral-300">
+                    {t(`issueCategories.${iss.category}`)}
+                  </span>
+                  <IssueStatusBadge status={iss.status} />
+                </div>
+              </Link>
+            ))}
           </div>
         </Card>
 
-        {/* Last Actions Feed (5 cols — directly inspired by Image 2) */}
-        <Card className="p-5 lg:col-span-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              {t('dashboard.recentIssues')} & {t('nav.repairs')}
-            </h2>
+        <Card className="overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3.5 border-b-2 border-slate-300 dark:border-neutral-600 bg-slate-100/80 dark:bg-[#262626]">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-neutral-100">
+              {t('dashboard.recentRepairs')}
+            </h3>
             <Link
-              to="/app/issues"
-              className="rounded-full border border-slate-200 dark:border-zinc-700 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800"
+              to="/app/repairs"
+              className="text-xs font-semibold text-water-700 hover:underline dark:text-sky-400"
             >
-              {t('app.all')}
+              {t('app.all')} →
             </Link>
           </div>
-
-          <div className="divide-y divide-slate-100 dark:divide-zinc-800/80">
-            {unifiedActions.map((act) => (
-              <Link
-                key={act.id}
-                to={act.to}
-                className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0 hover:opacity-80 transition-opacity"
-              >
-                <div className="flex items-start gap-3 min-w-0">
-                  <span
-                    className={`mt-1.5 h-2.5 w-2.5 rounded-full shrink-0 ${act.dotColor}`}
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                      {act.title}
-                    </p>
-                    <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
-                      {act.subtitle}
-                    </p>
-                  </div>
+          <div className="divide-y-2 divide-slate-300/80 dark:divide-neutral-700">
+            {activityFeed.recentRepairs.map((rep) => (
+              <div key={rep.id} className="p-3.5 text-xs space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-900 dark:text-neutral-100">
+                    {rep.repairCode}
+                  </span>
+                  <RepairStatusBadge status={rep.status} />
                 </div>
-                <span className="text-[11px] text-slate-400 shrink-0 whitespace-nowrap">
-                  {new Date(act.date).toLocaleDateString()}
-                </span>
-              </Link>
+                <p className="font-semibold text-slate-800 dark:text-neutral-200">
+                  {rep.waterSource.name} ({rep.waterSource.sourceCode})
+                </p>
+                <p className="text-slate-500 dark:text-neutral-300">
+                  {rep.assignedWorker.fullName}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <Card className="overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3.5 border-b-2 border-slate-300 dark:border-neutral-600 bg-slate-100/80 dark:bg-[#262626]">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-neutral-100">
+              {t('dashboard.recentInspections')}
+            </h3>
+            <Link
+              to="/app/inspections"
+              className="text-xs font-semibold text-water-700 hover:underline dark:text-sky-400"
+            >
+              {t('app.all')} →
+            </Link>
+          </div>
+          <div className="divide-y-2 divide-slate-300/80 dark:divide-neutral-700">
+            {activityFeed.recentInspections.map((ins) => (
+              <div key={ins.id} className="p-3.5 text-xs space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-900 dark:text-neutral-100">
+                    {ins.inspectionCode}
+                  </span>
+                  <span className="rounded-md border border-slate-200 bg-slate-100 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 px-2 py-0.5 text-[11px] font-semibold">
+                    {t(`inspectionStatuses.${ins.status}`)}
+                  </span>
+                </div>
+                <p className="font-semibold text-slate-800 dark:text-neutral-200">
+                  {ins.waterSource.name} ({ins.waterSource.sourceCode})
+                </p>
+                <p className="text-slate-500 dark:text-neutral-300">
+                  {new Date(ins.scheduledDate).toLocaleDateString()}
+                </p>
+              </div>
             ))}
           </div>
         </Card>

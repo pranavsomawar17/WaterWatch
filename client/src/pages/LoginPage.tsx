@@ -89,26 +89,30 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center bg-gradient-to-br from-water-950 via-water-800 to-teal-900 p-4">
+    <div className="min-h-screen flex flex-col justify-center bg-[#E6EBF1] dark:bg-[#0D0D0D] p-4">
       <div className="mx-auto w-full max-w-md space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5 text-white">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-              <Droplets className="h-6 w-6 text-sky-200" />
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-water-700 text-white border border-water-800">
+              <Droplets className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold tracking-tight">WaterWatch</h1>
-              <p className="text-xs text-water-100">{t('app.motto')}</p>
+              <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-neutral-100">
+                WaterWatch
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-neutral-300">
+                {t('app.motto')}
+              </p>
             </div>
           </div>
           <LanguageSwitcher compact />
         </div>
 
-        <Card className="p-6 shadow-2xl border-0">
+        <Card className="p-6">
           {!resetMode ? (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-neutral-100">
                   {t('auth.signInTitle')}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
@@ -123,7 +127,7 @@ export const LoginPage: React.FC = () => {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-200 mb-1">
                   {t('auth.email')}
                 </label>
                 <input
@@ -131,13 +135,13 @@ export const LoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-2.5 text-sm"
                   placeholder="admin@waterwatch.org"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-200 mb-1">
                   {t('auth.password')}
                 </label>
                 <input
@@ -145,7 +149,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-2.5 text-sm"
                 />
               </div>
 
@@ -173,7 +177,7 @@ export const LoginPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="border-t border-slate-200 dark:border-slate-800 pt-3">
+              <div className="border-t border-slate-200 dark:border-neutral-700 pt-3">
                 <p className="text-[11px] font-semibold text-slate-500 mb-2">
                   {t('auth.demoAccountsHint')}
                 </p>
@@ -186,7 +190,7 @@ export const LoginPage: React.FC = () => {
                         setEmail(acc.email);
                         setPassword('WaterWatch@2026');
                       }}
-                      className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:bg-water-50 hover:border-water-300"
+                      className="rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-neutral-100 hover:bg-water-50 hover:border-water-300"
                     >
                       {acc.label}
                     </button>
@@ -217,7 +221,7 @@ export const LoginPage: React.FC = () => {
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
                   placeholder={t('auth.email')}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 px-3 py-2 text-sm"
                 />
                 <Button type="submit" variant="outline" size="sm" className="w-full">
                   {t('auth.requestReset')}
@@ -237,7 +241,7 @@ export const LoginPage: React.FC = () => {
                   value={resetToken}
                   onChange={(e) => setResetToken(e.target.value)}
                   placeholder={t('auth.resetToken')}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 px-3 py-2 text-sm"
                 />
                 <input
                   type="password"
@@ -246,7 +250,7 @@ export const LoginPage: React.FC = () => {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder={t('auth.newPassword')}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-neutral-700 px-3 py-2 text-sm"
                 />
                 <Button type="submit" size="sm" className="w-full">
                   {t('auth.confirmReset')}
@@ -256,13 +260,13 @@ export const LoginPage: React.FC = () => {
           )}
         </Card>
 
-        <Card className="p-4 bg-white/95 dark:bg-slate-900/95 text-center space-y-2 border-0">
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+        <Card className="p-4 text-center space-y-2">
+          <p className="text-xs text-slate-600 dark:text-neutral-300">
             {t('auth.publicResidentBanner')}
           </p>
           <Link
             to="/report"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition-colors"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-water-800 bg-water-700 hover:bg-water-800 px-4 py-2.5 text-sm font-bold text-white transition-colors"
           >
             <QrCode className="h-4 w-4" />
             {t('auth.openPublicReport')}
