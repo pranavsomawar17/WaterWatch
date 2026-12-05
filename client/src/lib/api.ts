@@ -54,6 +54,11 @@ export async function apiRequest<T>(
   url: string,
   options: FetchOptions = {}
 ): Promise<T & { _fromOfflineCache?: boolean }> {
+  if (import.meta.env.VITE_DEMO_MODE === 'true') {
+    const { handleDemoRequest } = await import('./demoApi');
+    return handleDemoRequest<T & { _fromOfflineCache?: boolean }>(url, options);
+  }
+
   const { cacheKey, skipAuth, headers, ...rest } = options;
   const token = getAuthToken();
 
@@ -108,14 +113,20 @@ export async function apiRequest<T>(
 }
 
 export async function downloadAuthenticatedFile(url: string, filename: string) {
-  const token = getAuthToken();
-  const res = await fetch(url, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  });
-  if (!res.ok) {
-    throw new Error('Download failed');
+  let blob: Blob;
+  if (import.meta.env.VITE_DEMO_MODE === 'true') {
+    const { getDemoDownloadBlob } = await import('./demoApi');
+    blob = getDemoDownloadBlob(url);
+  } else {
+    const token = getAuthToken();
+    const res = await fetch(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      throw new Error('Download failed');
+    }
+    blob = await res.blob();
   }
-  const blob = await res.blob();
   const objUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = objUrl;

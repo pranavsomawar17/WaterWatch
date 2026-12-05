@@ -231,6 +231,12 @@ If you prefer Docker PostGIS or an existing PostgreSQL server:
    - **Start Command:** `npm start`
    - **Environment Variables:** `DATABASE_URL`, `USE_EMBEDDED_POSTGRES=false`, `NODE_ENV=production`, `JWT_SECRET`, `FILE_SIGNING_SECRET`, `APP_ORIGIN=https://<your-app>.onrender.com`
 
+### Static Demo UI on Vercel (No Backend Required)
+[vercel.json](vercel.json) is pre-configured to deploy the interactive frontend demo (`VITE_DEMO_MODE=true`) directly on [Vercel](https://vercel.com):
+1. Import `pranavsomawar17/WaterWatch` in Vercel.
+2. Leave the default settings (`vercel.json` sets install, build, `client/dist`, and SPA rewrites automatically).
+3. Click **Deploy** — users can test EN/HI/MR switching, public QR reporting, map views, charts, and all demo accounts (`WaterWatch@2026`).
+
 ---
 
 ## License

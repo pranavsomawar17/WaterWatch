@@ -112,9 +112,24 @@ export const AppShell: React.FC = () => {
     const interval = setInterval(fetchUnread, 25000);
     window.addEventListener('waterwatch:notifications-changed', fetchUnread);
 
+    const onDemoIssue = (evt: Event) => {
+      const payload = (evt as CustomEvent<LiveIssueAlert>).detail;
+      if (payload && !seenPopupIdsRef.current.has(payload.issueId)) {
+        seenPopupIdsRef.current.add(payload.issueId);
+        setLiveAlerts((prev) => [...prev, payload]);
+      }
+      setUnreadNotifications((c) => c + 1);
+      window.dispatchEvent(new CustomEvent('waterwatch:issue-created'));
+    };
+    window.addEventListener('waterwatch:demo-issue-created', onDemoIssue);
+
     const token = getAuthToken();
     let es: EventSource | null = null;
-    if (token && typeof EventSource !== 'undefined') {
+    if (
+      import.meta.env.VITE_DEMO_MODE !== 'true' &&
+      token &&
+      typeof EventSource !== 'undefined'
+    ) {
       es = new EventSource(
         `/api/notifications/stream?token=${encodeURIComponent(token)}`
       );
@@ -136,6 +151,7 @@ export const AppShell: React.FC = () => {
     return () => {
       clearInterval(interval);
       window.removeEventListener('waterwatch:notifications-changed', fetchUnread);
+      window.removeEventListener('waterwatch:demo-issue-created', onDemoIssue);
       es?.close();
     };
   }, [user, prefetchFieldData]);
